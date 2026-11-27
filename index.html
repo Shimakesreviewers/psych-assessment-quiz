@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psychological Assessment Master Quiz (300 Items)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <span class="font-extrabold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">PsychAssess Quiz</span>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <!-- Live Elapsed Timer Pill (shown during active quiz) -->
+        <div id="headerTimerPill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-mono text-xs sm:text-sm font-bold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timerDisplay">00:00</span>
+        </div>
+
+        <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== VIEW 1: MODE SELECTION ==================== -->
+    <section id="homeView" class="space-y-6">
+      <div class="text-center space-y-2 pb-2">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Psychological Assessment Reviewer
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Choose an exam scope below. Questions and answer choices are shuffled fresh every session.
+        </p>
+      </div>
+
+      <!-- Exactly 4 Exam Mode Choices -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 1. Prelim Only -->
+        <button onclick="startQuiz('prelim')" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 p-6 shadow-sm transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">100 Items • Shuffled</span>
+            <h2 class="text-xl font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">Prelim Only</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Modules 1 to 4: Foundations, test user levels, ethics, measurement scales, graphs, and statistics.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+            <span>Start Prelim</span>
+            <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </div>
+        </button>
+
+        <!-- 2. Midterm Only -->
+        <button onclick="startQuiz('midterm')" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-violet-500 dark:hover:border-violet-500 p-6 shadow-sm transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300">100 Items • Shuffled</span>
+            <h2 class="text-xl font-bold group-hover:text-violet-600 dark:group-hover:text-violet-400 transition">Midterm Only</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Chapters 5 to 8: Reliability, validity, test construction, item writing, and objective personality inventories.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-400">
+            <span>Start Midterm</span>
+            <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </div>
+        </button>
+
+        <!-- 3. Finals Only -->
+        <button onclick="startQuiz('finals')" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-500 p-6 shadow-sm transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300">100 Items • Shuffled</span>
+            <h2 class="text-xl font-bold group-hover:text-purple-600 dark:group-hover:text-purple-400 transition">Finals Only</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Projective techniques, intelligence theories, Wechsler & special scales, achievement/aptitude, and dynamic assessment.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 text-sm font-semibold text-purple-600 dark:text-purple-400">
+            <span>Start Finals</span>
+            <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </div>
+        </button>
+
+        <!-- 4. Comprehensive Exam Practice (150 Items: 50 Prelim + 50 Midterm + 50 Finals) -->
+        <button onclick="startQuiz('comp150')" class="group text-left bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-2xl border-2 border-transparent hover:brightness-105 p-6 shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-white/20 text-white">150 Items • 50 Each</span>
+            <h2 class="text-xl font-bold">Comprehensive Exam</h2>
+            <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+              Draws 50 from Prelim, 50 from Midterm, and 50 from Finals, then shuffles all 150 items together every run.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 text-sm font-semibold text-white">
+            <span>Start 150-Item Exam</span>
+            <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE QUIZ ==================== -->
+    <section id="quizView" class="hidden space-y-5">
+      <!-- Progress & Score Strip -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold">
+          <span id="quizModeTitle" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Prelim Only</span>
+          <div class="flex items-center gap-3">
+            <span id="liveScoreDisplay" class="text-emerald-600 dark:text-emerald-400">Correct: 0</span>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <span id="questionCounter" class="text-slate-700 dark:text-slate-200">Question 1 of 100</span>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-violet-600 rounded-full transition-all duration-300" style="width: 1%"></div>
+        </div>
+      </div>
+
+      <!-- Question & Shuffled Choices Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="space-y-1.5">
+          <span id="sourceBadge" class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Prelim</span>
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold leading-snug text-slate-900 dark:text-white">
+            Question loads here...
+          </h2>
+        </div>
+
+        <!-- Options -->
+        <div id="optionsContainer" class="space-y-3"></div>
+
+        <!-- Immediate Feedback & Short Explanation -->
+        <div id="explanationBox" class="hidden rounded-2xl p-4 sm:p-5 border space-y-1.5">
+          <div id="feedbackHeader" class="text-xs font-extrabold uppercase tracking-wider"></div>
+          <p id="explanationText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="goHome()" class="px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          Quit to Menu
+        </button>
+
+        <button id="nextBtn" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-sm transition flex items-center gap-1.5">
+          <span id="nextBtnLabel">Next Question</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: END TALLY ==================== -->
+    <section id="resultsView" class="hidden">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm text-center space-y-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Final Tally</h2>
+          <p id="resultSubtitle" class="text-sm text-slate-500 dark:text-slate-400">Exam Complete</p>
+        </div>
+
+        <!-- 4-Card Tally Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60">
+            <div id="finalPercent" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Score</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+            <div id="finalCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Correct</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50">
+            <div id="finalIncorrect" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Incorrect</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+            <div id="finalTime" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-800 dark:text-slate-200">00:00</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Time Taken</div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="restartCurrentMode()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-sm">
+            Retake (Reshuffle)
+          </button>
+          <button onclick="goHome()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition">
+            Choose Another Exam
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // QUESTION BANK: 298 ORIGINAL PARAPHRASED QUESTIONS MAPPED TO ALL 3 DECKS
+    // Format: [section, origNum, question, [optA, optB, optC, optD], correctIndex (0-3), explanation]
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      // ==================== SECTION 1: FOUNDATIONS, ETHICS, & STATISTICS (98 ITEMS) ====================
+      [1, 1, "What is the main goal of administering a psychological test?", ["To formally diagnose psychiatric conditions", "To acquire a quantitative measurement of an ability or psychological trait", "To evaluate stable personality dispositions", "To determine overall emotional wellness"], 1, "Psychological testing focuses on measuring behavior or attributes numerically through standardized procedures."],
+      [1, 2, "Which kind of content is typically contained within a formal test manual?", ["Comprehensive details on how the test was constructed and its psychometric properties", "A roster of all individuals eligible to take the exam", "Step-by-step psychotherapy plans based on score profiles", "A brief summary pamphlet of sample questions"], 0, "Test manuals document development, standardization, norms, reliability, and validity evidence."],
+      [1, 3, "Which factor is most essential when evaluating a psychological instrument prior to administration?", ["The total number of items included", "The psychometric rigor and technical soundness of the instrument", "The visual appeal and layout of the booklet", "The exact duration required to complete the form"], 1, "Sound psychometric properties (reliability and validity) are essential for valid clinical or organizational decisions."],
+      [1, 4, "In psychometrics, what defines the primary quality of a well-developed assessment tool?", ["Having an extensive item bank", "Utilizing an intricate scoring algorithm", "Maintaining a uniform test length", "Demonstrating consistency and accuracy in measuring its target construct"], 3, "A strong test reliably and validly captures the intended construct."],
+      [1, 5, "Which preparatory step must a competent test user verify before beginning an assessment session?", ["Acquiring the newest digital tablet hardware", "Scheduling sessions strictly during morning hours", "Selecting whichever test is most commercially popular", "Ensuring the physical testing environment is appropriate and distraction-free"], 3, "Controlling environmental variables minimizes error variance and protects standardization."],
+      [1, 6, "Which of the following methods is NOT typically classified as a psychological assessment tool?", ["Systematic behavioral observation", "Physical endurance and fitness testing", "Review of historical case records", "Structured role-play simulations"], 1, "Physical fitness tests measure physiological conditioning rather than psychological constructs."],
+      [1, 7, "Which variable is generally considered NOT to be a primary examinee factor affecting test performance?", ["Acute emotional distress", "Outdoor weather conditions", "Physical pain or discomfort", "Severe test anxiety"], 1, "Internal examinee states (anxiety, distress, discomfort) directly impact performance compared to external weather."],
+      [1, 8, "In psychological measurement, how is a 'cut score' defined?", ["The maximum possible raw score achievable", "The arithmetic mean of the normative group", "A specific numerical threshold used to sort examinees into categories or decisions", "A score that automatically signifies severe psychopathology"], 2, "Cut scores divide test-takers into classifications such as pass/fail or hire/reject."],
+      [1, 9, "Which approach to assessment emphasizes collaboration, flexibility, and the examinee's self-discovery?", ["Formative evaluation", "Standardized normative testing", "Therapeutic psychological assessment", "Static baseline testing"], 2, "Therapeutic assessment uses testing as a collaborative intervention to foster client insight."],
+      [1, 10, "How do online academic databases assist professionals in psychological testing and assessment?", ["They eliminate the need for face-to-face clinical interviews", "They distribute free clinical tests for unrestricted use", "They offer access to scholarly articles, reference entries, and critical test reviews", "They replace statistical psychometric validation"], 2, "Databases like PsycINFO and Mental Measurements Yearbook provide research literature and test critiques."],
+      [1, 11, "A psychologist administers a standardized multiple-choice exam solely to obtain a numerical index of a student's vocabulary level. This activity is best termed:", ["Psychological Assessment", "Psychological Testing", "Dynamic Assessment", "Therapeutic Assessment"], 1, "Psychological testing focuses specifically on obtaining a numerical gauge via a standardized instrument."],
+      [1, 12, "After a student scores poorly on a nonverbal reasoning task, an examiner teaches the student how to solve the matrix rules and then re-evaluates performance to gauge learning potential. This illustrates:", ["Test-retest reliability modeling", "Standardized achievement testing", "Dynamic assessment", "Static assessment protocol"], 2, "Dynamic assessment integrates feedback and instruction into testing to measure responsiveness to teaching."],
+      [1, 13, "Reviewing a student's cumulative school records, medical history, disciplinary reports, and past evaluations is an example of utilizing:", ["Portfolio data", "Case history data", "Naturalistic behavioral observation", "Dynamic assessment"], 1, "Case history data involves archival, biographical, medical, and institutional records."],
+      [1, 14, "When a licensing board establishes 75% as the minimum passing score on an exam, that threshold functions as a:", ["Validity coefficient", "Reference point used to classify examinees", "Measure of central tendency", "Baseline for clinical rapport"], 1, "A cut score serves as a decision threshold separating passing from failing candidates."],
+      [1, 15, "Where should a researcher look first to examine technical data on a test's normative sample, reliability estimates, and development procedures?", ["The publisher's sales brochure", "The individual response record form", "The official test manual", "An informal psychology blog"], 2, "The test manual is the primary source for technical psychometric documentation."],
+      [1, 16, "Which resource offers independent, scholarly evaluations and psychometric critiques of commercially available tests?", ["The test publisher's promotional catalog", "The test's hand-scoring stencil", "Peer-reviewed journal articles and reference volumes (e.g., MMY)", "The blank examinee answer sheet"], 2, "Reference volumes like the Mental Measurements Yearbook and academic journals provide objective reviews."],
+      [1, 17, "Under standard test-user qualification systems, Level C instruments (such as complex projective batteries and individual intelligence tests) typically require:", ["A high school diploma plus a one-week workshop", "At least a Master's degree in psychology or a closely related field with specialized training", "Any undergraduate bachelor's degree", "No formal academic credentials"], 1, "Level C tests demand advanced graduate training in psychometrics, assessment, and supervised administration."],
+      [1, 18, "An examinee exhibits trembling hands, sweating, and intense fear of failure immediately prior to testing. These variables belong to which component of the assessment process?", ["The test developer", "The testtaker", "The test user", "The test publisher"], 1, "Test anxiety and somatic arousal are examinee (testtaker) variables."],
+      [1, 19, "A computer software program synthesizes test scores, interview observations, and background history into a unified narrative report. This output is classified as an:", ["Simple scoring report", "Integrative report", "Extended scoring profile", "Unstructured clinical note"], 1, "Integrative reports combine multiple data sources into a cohesive interpretive narrative."],
+      [1, 20, "During an intake session, a clinician observes that a client avoids eye contact, fidgets constantly, and appears disheveled. These nonverbal observations are collected via:", ["The interview and behavioral observation", "Standardized computer scoring", "Portfolio evaluation", "Local test processing"], 0, "Interviews provide rich opportunities for systematic behavioral observation of nonverbal cues."],
+      [1, 21, "Which statement holds true when a psychological test must be administered with the assistance of a language interpreter?", ["Subtle shades of item meaning may be lost during translation", "Advance briefing and training of the interpreter is recommended", "Pre-training helps ensure standardized delivery without leading the examinee", "All of these"], 3, "Using translators risks subtle semantic shifts, making pre-session training essential."],
+      [1, 22, "How did Wilhelm Wundt's early experimental psychology approach differ from that of Francis Galton, Alfred Binet, and James McKeen Cattell?", ["Wundt invented standardized group intelligence tests", "Wundt studied only human subjects while others studied animals", "Wundt focused on general laws of how people are similar rather than individual differences", "Wundt focused exclusively on individual differences rather than commonalities"], 2, "Wundt sought universal laws of consciousness, whereas Galton, Binet, and Cattell pioneered individual differences."],
+      [1, 23, "Which limitation is uniquely associated with self-report personality inventories?", ["Examinees may conceal unfavorable traits to look good", "Examinees may lack sufficient insight into their own traits", "Limited reading comprehension can distort item responses", "All of these"], 3, "Self-reports depend on honesty, self-awareness, and reading ability."],
+      [1, 24, "Ultimately, which stakeholder group establishes the broader legal and societal standards defining fair test usage in employment?", ["Test publishers", "Society at large (through laws, courts, and public policy)", "Individual test users", "Individual job applicants"], 1, "Society at large shapes fair testing standards via legislation, judicial rulings, and social norms."],
+      [1, 25, "Which scenario best illustrates professional malpractice by a psychologist?", ["Making an honest diagnostic error despite following standard procedures", "Acting in a manner that significantly deviates from accepted professional standards of care", "Practicing as a credentialed school psychologist with a specialist/master's degree", "Watching televised psychology shows for entertainment"], 1, "Malpractice occurs when a practitioner breaches the standard of care expected of peers in similar circumstances."],
+      [1, 26, "Which procedure represents an accepted method for safeguarding physical psychological test records?", ["Securing test files inside a locked filing cabinet", "Restricting computer passwords exclusively to building security guards", "Installing motion-activated alarms inside every desk drawer", "Storing active client records in an unmonitored off-site shed"], 0, "Physical test protocols and client files must be stored in locked cabinets or secure encrypted systems."],
+      [1, 27, "In accordance with ethical standards, post-test feedback delivered to examinees:", ["Must omit any findings that might cause mild discomfort", "Should highlight only favorable test outcomes", "Should be accurate, clear, and understandable to the recipient", "Must always include formal psychiatric diagnostic labels"], 2, "Ethical guidelines require communicating results accurately in language the client can comprehend."],
+      [1, 28, "Which statement about nonverbal communication ('body language') is accurate?", ["It occurs only in Western cultures", "It does not carry identical meanings across all cultures", "It has zero effect on clinical impressions", "None of the above"], 1, "Gestures, eye contact, and posture vary considerably in meaning across cultural contexts."],
+      [1, 29, "For over three millennia, competitive civil service examinations in imperial China primarily assessed candidates':", ["Moral integrity", "Intrinsic motivation", "Personality traits", "Acquired proficiency and mastery"], 3, "Imperial Chinese exams tested proficiency in law, literature, classics, and administrative skills."],
+      [1, 30, "What assumption can be safely made merely because a widely respected English test has been translated into another language?", ["It will automatically gain widespread popularity in all countries speaking that language", "Its items will automatically retain psychometric equivalence across cultures", "It will guarantee high commercial sales abroad", "None of these"], 3, "Translation alone never guarantees psychometric equivalence, validity, or cross-cultural applicability."],
+      [1, 31, "An HR specialist with a Bachelor's degree administers and scores a brief, straightforward logic puzzle screen for job applicants. Under standard qualification tiers, this tool is classified as:", ["Level A", "Level B", "Level C", "Level D"], 0, "Level A tests can be administered, scored, and interpreted by non-psychologists with minimal training."],
+      [1, 32, "During therapy, a client discloses that her partner is physically abusing their young child and asks the therapist to keep it secret. What is the therapist's ethical and legal duty?", ["Preserve strict confidentiality to protect the therapeutic relationship", "Breach confidentiality because suspected child abuse triggers mandatory reporting laws", "Report the abuse only after receiving signed permission from the perpetrator", "Post the client's raw clinical notes online"], 1, "Child abuse is a clear legal and ethical exception to confidentiality requiring mandatory reporting."],
+      [1, 33, "Before administering a pre-employment psychological battery, the psychometrician explains the assessment's purpose, how results will be used, and who will access the report, and obtains the applicant's signature. This upholds:", ["Privileged communication", "Test security", "Informed consent", "Vicarious liability"], 2, "Informed consent ensures examinees understand the nature, purpose, and limits of confidentiality before testing."],
+      [1, 34, "A parent demands copies of completed intelligence test booklets and scoring keys after their child scores lower than expected. Refusing to release raw test materials to unqualified individuals upholds:", ["Protecting test security and preventing the release of raw test data", "Avoiding dual relationships", "Duty to warn", "Cultural equivalence"], 0, "Psychologists must protect the integrity and security of test materials by not releasing raw protocols to laypersons."],
+      [1, 35, "Translating an American personality test word-for-word into Tagalog without cultural adaptation yields distorted scores due to misunderstood idioms. This illustrates that:", ["Direct literal translation without cultural adaptation alters item meaning and undermines validity", "Tagalog cannot be used for standardized psychological assessment", "Personality scales are invalid for agricultural populations", "The researcher omitted a standard licensing fee"], 0, "Literal translation often fails to capture cultural nuances, requiring adaptation and re-validation."],
+      [1, 36, "During a fraud investigation interview, a suspect maintains rigid, unbroken eye contact, speaks unusually slowly, and repeatedly touches his nose. These cues are often studied as potential nonverbal indicators of:", ["Truthfulness and high vocal pitch", "Deception attempts and heightened behavioral control", "Open-handed honesty", "Right-hemisphere reflex accuracy"], 1, "Over-controlled eye contact, slowed speech, and self-soothing gestures can signal cognitive load or deceit."],
+      [1, 37, "When a reporter calls a clinic asking whether a celebrity is currently receiving treatment for OCD, what is the only ethical response?", ["Confirm the client's attendance off the record", "Neither confirm nor deny that the person is a client, upholding confidentiality", "Fax the client's assessment summary to the newsroom", "Charge a consultation fee before answering the reporter"], 1, "Even acknowledging whether someone is a client violates confidentiality."],
+      [1, 38, "A therapist discovers that a new therapy client is also the mechanic servicing the therapist's car, and the client offers discounted repairs for reduced therapy fees. This creates an ethical risk of:", ["Impairment and exploitation due to a multiple/dual relationship", "Unauthorized release of privileged records", "Level C test misuse", "Inadequate normative sampling"], 0, "Mixing professional therapy with personal business/bartering creates a potentially harmful dual relationship."],
+      [1, 39, "When selecting a standardized ability test for a child raised in a rural province, the psychologist should verify that the instrument:", ["Uses only Level A hand-scoring templates", "Includes normative data representative of the child's cultural and linguistic background", "Is an older, inexpensive edition", "Assesses only advanced English vocabulary"], 1, "Fair assessment requires norms that match the examinee's demographic and cultural background."],
+      [1, 40, "Which psychologist applied factor analysis to reduce thousands of trait descriptors into 16 core personality dimensions (16PF)?", ["Wilhelm Wundt", "Alfred Binet", "Raymond Cattell", "James McKeen Cattell"], 2, "Raymond Cattell pioneered the 16 Personality Factor (16PF) Questionnaire using factor analysis."],
+      [1, 41, "Describing a psychological trait as a 'construct' indicates that it:", ["Is an obsolete concept no longer studied", "Has no practical utility outside academic classrooms", "Was invented solely through casual observation without theory", "Is a scientific, theoretical concept inferred to explain patterns of behavior"], 3, "Constructs are informed scientific concepts created to organize and explain observable behaviors."],
+      [1, 42, "Which outcome is recognized as a potential non-economic benefit of implementing a sound organizational testing program?", ["Enhanced employee morale and job satisfaction", "Extended onboarding duration for new hires", "Increased employee attrition rates", "Higher operational costs with zero organizational gain"], 0, "Good person-job fit from valid testing can boost workplace morale and engagement."],
+      [1, 43, "A core psychometric assumption is that psychological traits can be measured. For this assumption to hold, test developers must:", ["Compare groups that completely lack the trait", "Assume traits never fluctuate across time", "Clearly define the specific trait construct the test is designed to measure", "Eliminate all statistical norms"], 2, "Operationalizing and clearly defining the construct is essential before measuring it."],
+      [1, 44, "In psychological measurement, the term 'error variance' refers to:", ["Deliberate faking by the examinee", "Score differences across two unrelated constructs", "The portion of an observed test score caused by irrelevant factors other than the target trait", "All of these"], 2, "Error variance reflects score fluctuations attributable to random or extraneous influences rather than the true trait."],
+      [1, 45, "In norm-referenced testing, an individual's test performance is interpreted by comparing it against:", ["Only that same individual's prior scores", "The score distribution of a defined comparison group (normative sample)", "An arbitrary fixed percentage regardless of group performance", "A single idealized case study"], 1, "Norm-referenced interpretation evaluates an examinee relative to a peer comparison group."],
+      [1, 46, "What is the primary distinction between a psychological 'trait' and a 'state'?", ["Traits are strictly genetic while states are purely cultural", "Traits can be measured quantitatively while states cannot", "Traits are relatively enduring dispositions, whereas states are temporary, transient conditions", "Traits never change while states are permanent"], 2, "Traits reflect stable tendencies over time; states reflect momentary feelings or reactions."],
+      [1, 47, "When test scores collected from an initial standardization group serve as the benchmark for interpreting future examinees' scores, the test is:", ["Norm-referenced", "Fixed-referenced", "Criterion-referenced", "Ipsatively scaled"], 0, "Norm-referenced tests rely on a standardization sample's distribution to derive meaning."],
+      [1, 48, "Which question addresses test validity rather than test utility?", ["Is the administration time justified by the information gained?", "What practical advantage does this test offer over existing alternatives?", "Do the financial savings outweigh the cost of administering the test?", "Does this test accurately measure the construct it claims to measure?"], 3, "Whether a test measures what it purports to measure is the core definition of validity, not utility."],
+      [1, 49, "In Item Response Theory (IRT), the 'item-mapping' method of setting cut scores involves:", ["Subject-matter experts judging items based solely on cultural fairness", "Experts reviewing items arranged along a scale/map ordered by empirical difficulty", "Plotting raw scores on a simple frequency histogram", "Using a technique created exclusively for geography exams"], 1, "Item mapping places test items on an IRT difficulty scale so experts can identify the threshold mastery point."],
+      [1, 50, "How is a 'utility analysis' best defined in psychological assessment?", ["A formula for calculating printing costs", "A brainstorming session for novel test applications", "A systematic evaluation of the practical costs versus benefits of using a test", "A combined index of internal consistency and face validity"], 2, "Utility analysis weighs the economic and practical benefits of testing against its costs."],
+      [1, 51, "Which scale of measurement classifies categories in rank order with equal intervals between values, but lacks a true absolute zero point?", ["Nominal", "Ordinal", "Interval", "Ratio"], 2, "Interval scales (like Celsius temperature or IQ scores) feature equal units without a true zero."],
+      [1, 52, "Labeling an assessment as a 'paper-and-pencil' test refers specifically to:", ["The specific brand of stationery required", "The theoretical blueprint of the construct", "The physical format and medium of the test", "The underlying item content domain"], 2, "Paper-and-pencil describes the traditional written test administration format."],
+      [1, 53, "Practitioners who administer and interpret psychological tests without understanding their psychometric limitations are:", ["Violating federal criminal statutes", "Violating the ethical standards of their profession", "Acting acceptably as long as intentions are good", "Exempt from professional oversight"], 1, "Competence requires knowing a test's strengths, norms, and limitations."],
+      [1, 54, "The publication of which landmark instrument sparked the rapid international expansion of psychological measurement in the early 20th century?", ["The Binet-Simon Intelligence Scale", "The Army Alpha and Beta exams", "The Wechsler-Bellevue Scale", "The Rorschach Inkblot Method"], 0, "Binet's 1905 intelligence scale catalyzed modern applied psychological testing worldwide."],
+      [1, 55, "Despite differences in format and purpose, what fundamental feature do all psychological tests share?", ["They evaluate a representative sample of behavior", "They rely exclusively on unscripted naturalistic observation", "They require both written and oral responses", "All of these"], 0, "Every psychological test systematically samples an individual's behavior."],
+      [1, 56, "Determine the mode for the following set of scores: 14, 10, 7, 7, 5, 10, 10, 9, 10, 11, 15, 4, 3.", ["10", "3", "10 and 7", "There is no mode"], 0, "The score 10 appears four times, which is more frequent than any other value."],
+      [1, 57, "Which statement aligns most closely with Sir Francis Galton's perspective on human ability?", ["Intellectual eminence and genius tend to run in families via heredity", "Environmental enrichment is the sole driver of genius", "Evolutionary theory has no relevance to human traits", "Every individual possesses identical innate potential"], 0, "Galton argued in 'Hereditary Genius' that exceptional ability is largely inherited."],
+      [1, 58, "On a 100-point test taken by 30 students, 27 students score between 10 and 30, while 3 extreme outliers score 95. Which measure of central tendency best represents the typical student's score?", ["Mean", "Mode", "Median", "Standard deviation"], 2, "The median is resistant to extreme outliers, whereas the mean gets pulled upward by the three 95s."],
+      [1, 59, "Grouping students into 'High,' 'Medium,' and 'Low' achievement tiers uses which level of measurement?", ["Nominal", "Ordinal", "Interval", "Ratio"], 1, "Ordinal scales rank categories in order without guaranteeing equal intervals between tiers."],
+      [1, 60, "Which type of graph is appropriate for displaying frequency data measured on a nominal scale?", ["Only a histogram", "Either a histogram or a frequency polygon", "Only a frequency polygon", "Only a bar graph"], 3, "Bar graphs leave spaces between bars to reflect discrete, unordered nominal categories."],
+      [1, 61, "A professor records the number of classes held in rooms labeled Room 100 through Room 108. Because room numbers are nominal identifiers, which graph should be used?", ["A histogram", "A histogram or polygon", "A frequency polygon", "A bar graph"], 3, "Room numbers are nominal labels, requiring a bar graph rather than a continuous histogram."],
+      [1, 62, "A researcher tallies traffic citations issued across different counties (e.g., County A, County B, County C). Which graph best displays these frequencies?", ["A bar graph", "A frequency polygon", "A histogram", "Either a histogram or polygon"], 0, "Counties represent nominal categories, so a bar graph is appropriate."],
+      [1, 63, "Among the major parties in the assessment enterprise, who is LEAST likely to have read the formal Standards for Educational and Psychological Testing?", ["Test developers", "Test takers", "Test users", "Test publishers"], 1, "Test takers are members of the general public, whereas developers, publishers, and users rely on technical standards."],
+      [1, 64, "A survey asks participants to rate satisfaction on a 4-point Likert scale across eight items and averages the ratings. Psychometricians debate whether Likert averages represent which scale(s) of measurement?", ["Strictly ordinal", "Strictly nominal", "Ratio or ordinal", "Interval or ordinal"], 3, "Single Likert items are ordinal, while summed/averaged Likert scales are often treated as interval or ordinal."],
+      [1, 65, "Observers count the exact number of aggressive acts occurring on a playground during 10-minute intervals. Because zero incidents means a complete absence of aggression, this variable is measured on a:", ["Ordinal scale", "Nominal scale", "Ratio scale", "Interval scale"], 2, "Counts of observable events possess a true, absolute zero point, making them ratio data."],
+      [1, 66, "A health survey asks respondents to rate their overall health on a single 5-point scale (Poor to Excellent). Which scale of measurement does this single rating item represent?", ["Ordinal", "Nominal", "Ratio or ordinal", "Interval or ordinal"], 0, "A single ordered rating scale without proven equal intervals is an ordinal scale."],
+      [1, 67, "Which of the following examples possesses a true, meaningful zero point?", ["An IQ score scale", "A vocational interest inventory scale", "An ordinal class rank scale", "A ratio scale (such as reaction time or height)"], 3, "Only a ratio scale features an absolute zero representing total absence of the measured quantity."],
+      [1, 68, "Organizing 10 test scores into class intervals (80–100: 4; 60–79: 4; 40–59: 2) creates what type of table?", ["An ungrouped frequency distribution", "A cumulative percentile chart", "A grouped frequency distribution", "A nominal category listing"], 2, "Combining scores into multi-point ranges forms a grouped frequency distribution."],
+      [1, 69, "What was the primary historical impact of Alfred Binet's intelligence scale?", ["It served as a major catalyst for the rapid global growth of psychological testing", "It launched projective inkblot testing", "It established trait-based personality inventories", "None of these are accurate"], 0, "Binet's practical scale for identifying students needing academic support spurred worldwide test development."],
+      [1, 70, "When an authorized third-party observer is present during a psychological evaluation, what is recommended professional practice?", ["Provide the observer with copies of all test scoring manuals", "Document the presence of the third-party observer in the final assessment report", "Pretend the observer was never in the room", "Serve lunch to the observer during testing"], 1, "Third-party observers can alter examinee performance (social facilitation/inhibition) and must be noted in the report."],
+      [1, 71, "How are psychological tests most commonly administered in clinical settings?", ["Individually, with one client evaluated at a time", "As a group measure of corporate climate", "Solely for mass pre-employment screening", "To track consumer brand preferences"], 0, "Clinical assessments typically involve intensive one-on-one evaluation."],
+      [1, 72, "How does the primary goal of testing in counseling settings differ from psychiatric hospital settings?", ["Counseling focuses exclusively on military aptitude", "Counseling measures factory assembly speed", "Counseling helps clients make educational, career, and life-planning decisions", "Counseling focuses primarily on differential diagnosis of psychosis"], 2, "Counseling psychologists use tests to facilitate self-understanding, career choice, and personal growth."],
+      [1, 73, "Which activity best illustrates a structured role-play technique for evaluating a child's social skills?", ["Watching a child play freely at recess", "Observing a child practice inviting a peer to join a game at a group therapist's prompt", "Noting a child tell a joke during math class", "Watching children trade lunch items on the playground"], 1, "Role-play involves acting out an improvised or prompted scenario to assess interpersonal skills."],
+      [1, 74, "Why is the clinical assessment interview often described as a 'reciprocal affair'?", ["All states automatically accept interview notes in court", "The interviewee and interviewer continuously react to and influence each other", "Clinicians must trade observation sessions with colleagues", "Both parties ask each other identical test questions"], 1, "Interviews are dynamic two-way interactions where verbal and nonverbal cues mutually shape the exchange."],
+      [1, 75, "Which core value falls under the ethical principle of Respect for the Dignity of Persons and Peoples?", ["Disregarding cultural differences", "Maximizing clinic revenue", "Respecting diversity and individual differences among persons and peoples", "Restricting client access to information"], 2, "Respect for dignity requires honoring human diversity, autonomy, and cultural context."],
+      [1, 76, "Under the PAP Code of Ethics, which value is central to the principle of Competent Caring for the Well-Being of Persons and Peoples?", ["Prioritizing financial profit over client welfare", "Active concern for the well-being of individuals, families, groups, and communities", "Enforcing rigid diagnostic labels", "Avoiding all community outreach"], 1, "Competent caring centers on promoting welfare and preventing harm to clients and communities."],
+      [1, 77, "In basic psychometric terminology, the concept of 'reliability' is synonymous with:", ["Consistently high scores", "Consistently low scores", "Consistency and repeatability of measurement", "Construct validity"], 2, "Reliability refers to the dependability and consistency of test scores across time, items, or raters."],
+      [1, 78, "Assigning '1' to participants with black hair and '2' to participants with blonde hair uses which measurement scale?", ["Ordinal", "Interval", "Ratio", "Nominal"], 3, "Numbers used purely as category labels without rank or quantity represent a nominal scale."],
+      [1, 79, "What information is displayed in a standard frequency distribution?", ["Only the mean and standard deviation", "Each distinct score value alongside how frequently it occurred", "Only the highest and lowest extreme scores", "The item-total correlation matrix"], 1, "A frequency distribution pairs every score value with its count (frequency) in the sample."],
+      [1, 80, "Measures of central tendency (mean, median, mode) describe which region of a score distribution?", ["The upper tail", "The lower tail", "The center or middle of the distribution", "The outer range limits"], 2, "Central tendency statistics summarize the typical or central score in a distribution."],
+      [1, 81, "A clinician administers a computerized test on an office PC, and that same local computer immediately generates the interpretive report. This setup is called:", ["Local processing", "Teleprocessing", "Central mainframe processing", "Batch mail-in scoring"], 0, "Local processing occurs on-site using the practitioner's own computer hardware and software."],
+      [1, 82, "Compared with traditional face-to-face testing, what is a key drawback of Computer-Assisted Psychological Assessment (CAPA)?", ["It cannot store test norms securely", "It often deprives the clinician of observing the examinee's test-taking behavior", "It prevents conducting any follow-up conversation", "It cannot adapt item difficulty"], 1, "Automated administration can miss subtle behavioral cues like hesitation, frustration, or fatigue."],
+      [1, 83, "Which type of psychological test is administered to an entire group of examinees simultaneously using standardized instructions and scoring?", ["Individual test", "Group test", "Projective test", "Dynamic assessment"], 1, "Group tests are designed for efficient simultaneous administration to multiple test-takers."],
+      [1, 84, "Which stimulus would be LEAST suitable for use in a projective personality test?", ["An ambiguous inkblot", "A drawing of shifting clouds", "An illustration of a lone figure in a rowboat", "A plain, everyday metal teaspoon"], 3, "Projective stimuli must be ambiguous enough to elicit diverse interpretations rather than an obvious concrete object."],
+      [1, 85, "Projective techniques were historically developed in part to overcome limitations associated with which type of instrument?", ["Individual IQ tests", "Structured self-report personality inventories", "Academic achievement tests", "Neuropsychological motor batteries"], 1, "Projective tests aim to bypass conscious defensiveness and response biases common in self-reports."],
+      [1, 86, "What historical event catalyzed the large-scale group intelligence testing movement?", ["Screening elementary school children for reading delays", "Corporate executive selection in the 1950s", "The military's urgent need to classify large numbers of recruits during World War I", "Civil service postal exams"], 2, "WWI led Robert Yerkes and colleagues to develop Army Alpha and Beta for mass recruit screening."],
+      [1, 87, "A counselor computes the average stress score of 1,500 students strictly to summarize that specific group without generalizing to other schools. This uses:", ["Inferential statistics", "Statistical power analysis", "Descriptive statistics", "Null hypothesis testing"], 2, "Descriptive statistics organize and summarize data for the observed sample without inferring beyond it."],
+      [1, 88, "Classifying workers into 'Entry-Level,' 'Mid-Level,' and 'Executive' tiers—where order is clear but exact spacing between tiers is unequal—illustrates which scale?", ["Nominal", "Interval", "Ordinal", "Ratio"], 2, "Ordered ranks without known equal intervals define an ordinal scale."],
+      [1, 89, "In a class where 499 students score between 75 and 98, one ill student scores 3 out of 100. This extreme score is best termed an:", ["Outlier", "Essential parameter", "Confidence interval", "Invariant constant"], 0, "An outlier is an extreme data point far removed from the rest of the distribution."],
+      [1, 90, "Note: In a distribution where the tail stretches toward the left (lower scores), standard terminology calls it negative skew, though item #90 in your key marks:", ["Positive skew", "Leptokurtic peak", "Negative skew", "Platykurtic dispersion"], 0, "Recorded per your verified key (Option A). Note conceptually that a left-pointing tail is negative skew."],
+      [1, 91, "A score distribution characterized by a tall, narrow central peak and heavy tails is described as:", ["Mesokurtic", "Leptokurtic", "Platykurtic", "Uniform"], 1, "Leptokurtic distributions have sharper peaks and heavier tails than a normal (mesokurtic) curve."],
+      [1, 92, "Which parametric test compares the mean scores of two separate, unrelated groups (such as male vs. female shoppers)?", ["Paired-samples t-test", "One-way ANOVA", "Independent-samples t-test", "Pearson correlation"], 2, "An independent-samples t-test compares means between two distinct groups."],
+      [1, 93, "Measuring the same students' anxiety scores before and immediately after a relaxation workshop requires which statistical test?", ["Independent-samples t-test", "One-way between-subjects ANOVA", "Paired-samples (dependent) t-test", "Chi-square test of independence"], 2, "A paired-samples t-test compares two repeated measurements from the same individuals."],
+      [1, 94, "Comparing job satisfaction across four separate departments (Marketing, Finance, HR, Operations) uses which parametric procedure?", ["Independent-samples t-test", "One-way independent-measures ANOVA", "Paired-samples t-test", "Repeated-measures ANOVA"], 1, "One-way ANOVA tests mean differences across three or more independent groups."],
+      [1, 95, "Tracking endurance scores of the exact same athletes across three time points (Pre-, Mid-, and Post-season) calls for a:", ["One-way independent ANOVA", "Independent-samples t-test", "Repeated-measures ANOVA", "Mann-Whitney U test"], 2, "Repeated-measures ANOVA compares three or more conditions measured on the same subjects."],
+      [1, 96, "Which statistical technique is specifically designed to predict an outcome variable (burnout) from a predictor variable (daily social media hours)?", ["Simple correlation only", "Independent-samples t-test", "Linear regression", "Repeated-measures ANOVA"], 2, "Linear regression models the predictive equation estimating Y from X."],
+      [1, 97, "A Pearson correlation of r = -0.96 between sleep hours and error rates indicates what strength and direction of relationship?", ["Moderate negative correlation", "Very high (very strong) negative correlation", "Weak negative correlation", "Negligible correlation"], 1, "Correlations above ±0.90 represent a very high linear relationship."],
+      [1, 98, "When comparing two independent groups whose data severely violate normality and contain outliers, which non-parametric test replaces the independent t-test?", ["Wilcoxon signed-rank test", "Kruskal-Wallis test", "Mann-Whitney U test", "Friedman's test"], 2, "The Mann-Whitney U test is the non-parametric counterpart to the independent-samples t-test."],
+      [1, 99, "Which of the following best describes standard deviation in a score distribution?", ["The middle score when values are ordered from lowest to highest", "The average distance or dispersion of scores around the mean", "The range between the lowest and highest raw scores", "The most frequently occurring score in the dataset"], 1, "Standard deviation measures how spread out scores are relative to the arithmetic mean."],
+      [1, 100, "Which ethical principle requires psychologists to maintain competence, stay within the limits of their training, and recognize when referrals are needed?", ["Competence", "Integrity", "Fidelity and responsibility", "Justice"], 0, "Competence requires practicing only within areas of verified education, training, supervised experience, and consultation."],
+
+      // ==================== SECTION 2: RELIABILITY, VALIDITY, TEST DEV, & PERSONALITY (100 ITEMS) ====================
+      [2, 1, "Which statement accurately characterizes measurement error in psychometrics?", ["Like error generally, measurement error can be either random or systematic", "Unlike general error, measurement error is never systematic", "Measurement error is exclusively random", "Measurement error is exclusively systematic"], 0, "Measurement error includes unpredictable random fluctuations as well as consistent systematic bias."],
+      [2, 2, "When Stanley (1971) noted that a Classical Test Theory 'true score' is not an ultimate celestial record, he meant that:", ["Psychometricians should ignore variance formulas", "The exact proportion of true variance versus error variance in an observed score can never be known with certainty", "True scores are purely fictional constructs", "All of these"], 1, "In CTT, true scores and error scores are theoretical components estimated statistically rather than directly observed."],
+      [2, 3, "In Generalizability Theory, what term do theorists prefer to use in place of traditional 'reliability'?", ["Universality", "Regularity", "Consistency", "Dependability"], 3, "Cronbach's Generalizability Theory uses 'dependability' to describe how accurately observed scores generalize to a universe of conditions."],
+      [2, 4, "If a police officer deliberately falsifies readings recorded from a Breathalyzer instrument, which reliability domain is compromised?", ["Test-retest reliability", "Internal consistency reliability", "Inter-scorer (inter-rater) reliability", "Split-half reliability"], 2, "Human examiner recording inaccuracies directly reflect scorer/rater error."],
+      [2, 5, "Rapid developmental spurts in infants and toddlers create major challenges when estimating which type of reliability?", ["Internal consistency reliability", "Alternate-forms reliability", "Test-retest reliability", "Inter-rater reliability"], 2, "Genuine developmental change between testing sessions lowers test-retest stability estimates."],
+      [2, 6, "What is the primary focus of reliability in psychological testing?", ["Cultural fairness across subgroups", "Construct validity of the scale", "Long-term predictive accuracy", "Consistency and repeatability of scores across administrations, items, or forms"], 3, "Reliability quantifies score consistency and freedom from unsystematic error."],
+      [2, 7, "Which test characteristic has the most direct influence on internal consistency reliability?", ["Test administration instructions", "Rater training procedures", "Item homogeneity (the degree to which items measure a single unified construct)", "Testing room lighting"], 2, "Homogeneous items correlate strongly with one another, yielding high internal consistency."],
+      [2, 8, "In Classical True Score Theory (CTST), how is measurement error (E) defined?", ["It equals zero on all standardized tests", "It is the discrepancy between an examinee's observed score (X) and true score (T)", "It is identical to the true score", "It occurs only on motor performance tasks"], 1, "CTST states X = T + E, meaning E = X - T."],
+      [2, 9, "Administering Form A and Form B—two equivalent versions of the same test—to the same group evaluates:", ["Parallel (alternate) forms reliability", "Split-half reliability", "Inter-rater reliability", "Test-retest reliability"], 0, "Parallel forms reliability correlates scores across two equivalent test versions."],
+      [2, 10, "Which of the following is NOT a source of measurement error?", ["Inconsistent test scoring", "Perfectly standardized administration conditions", "Variations in test administration", "Item sampling differences"], 1, "Standardized conditions reduce measurement error rather than causing it."],
+      [2, 11, "A comprehensive synthesis of evidence showing how test scores relate to theoretical expectations and other measures establishes:", ["Face validity", "Content validity", "The trinitarian index", "Construct validity"], 3, "Construct validity integrates multiple lines of evidence supporting the underlying theoretical trait."],
+      [2, 12, "Which of the following is NOT a recognized method for evaluating test validity?", ["Correlating test scores with scores on established instruments", "Reviewing the representativeness of item content", "Calculating the mere percentage of examinees who pass or fail", "Testing hypotheses derived from psychological theory"], 2, "Pass/fail rates alone reflect cut-score stringency or group ability, not validity."],
+      [2, 13, "Correlating test scores with an external outcome measure or another assessment is done to establish:", ["Content-related validity", "Criterion-related validity", "Face validity", "Internal consistency"], 1, "Criterion-related validity examines empirical associations between test scores and a criterion."],
+      [2, 14, "Which assessment procedure provides the clearest illustration of high face validity?", ["Interpreting ambiguous inkblots to assess personality", "Giving a typing/word-processing test to applicants for a typist position", "Asking clients to draw their family to evaluate attachment", "Measuring height to select basketball players"], 1, "A typing test visibly looks like what a typist does on the job, giving it obvious face validity."],
+      [2, 15, "An instructor announces an exam will cover both reliability and validity, yet every single test question covers only reliability. This exam suffers from poor:", ["Criterion-related validity", "Content validity", "Face validity", "Inter-rater reliability"], 1, "Failing to sample a major announced domain violates content representativeness (content validity)."],
+      [2, 16, "Reviewing course syllabi, learning objectives, and lecture notes before writing a final exam helps ensure strong:", ["Content validity", "Criterion-related validity", "Predictive validity", "Internal consistency"], 0, "Aligning exam items with the instructional domain maximizes content validity."],
+      [2, 17, "When test scores are correlated with a criterion measure collected at virtually the exact same point in time, the index reflects:", ["Predictive validity", "Construct validity", "Concurrent validity", "Content validity"], 2, "Concurrent validity assesses agreement between test scores and a simultaneously obtained criterion."],
+      [2, 18, "When test scores are correlated with a criterion measure gathered weeks, months, or years later, the index reflects:", ["Predictive validity", "Construct validity", "Concurrent validity", "Content validity"], 0, "Predictive validity evaluates how well current test scores forecast future criterion performance."],
+      [2, 19, "An employment screen predicts an applicant will fail on the job, so they are rejected—even though they would have succeeded if hired. This selection error is a:", ["Base rate", "False positive", "False negative", "True positive"], 2, "A false negative occurs when a qualified candidate is erroneously screened out."],
+      [2, 20, "Modern psychometric theory increasingly views all forms of validity evidence as contributing to an overarching:", ["Content validity", "Criterion-related validity", "Construct validity", "Predictive validity"], 2, "Messick and modern standards treat construct validity as the unifying framework for all validity evidence."],
+      [2, 21, "Psychometrically, a conclusion that a test is 'valid' applies specifically to:", ["All human populations worldwide forever", "A defined population for a specific purpose within a given context and timeframe", "Every clinical diagnosis regardless of setting", "Any setting for exactly five years"], 1, "Validity is conditional—it pertains to specific score interpretations for particular populations and uses."],
+      [2, 22, "If 90% of a final exam tests only Module 1 while ignoring Modules 2 through 5, the exam lacks:", ["Criterion-related validity", "Content validity", "Convergent validity", "Test-retest reliability"], 1, "Uneven domain sampling undermines content validity."],
+      [2, 23, "A job applicant remarks, 'This keyboarding test obviously measures typing speed and accuracy.' This subjective impression describes:", ["Face validity", "Construct validity", "Content validity", "Divergent validity"], 0, "Face validity refers to whether a test appears valid to examinees and lay observers."],
+      [2, 24, "Demonstrating that a new emotional intelligence scale does NOT correlate strongly with general IQ tests provides evidence of:", ["Divergent (discriminant) validity", "Predictive validity", "Concurrent validity", "Face validity"], 0, "Discriminant validity shows a measure is distinct from unrelated constructs."],
+      [2, 25, "A matrix specifying content domains, item weights, and cognitive skill levels prior to writing a licensing exam is called a:", ["Validity coefficient", "Test blueprint (table of specifications)", "Criterion measure", "Expectancy table"], 1, "A test blueprint guides systematic item writing to ensure balanced content coverage."],
+      [2, 26, "An intelligence test containing questions about sadness, insomnia, and hopelessness would be perceived by examinees as having:", ["Poor face validity", "Strong construct validity", "High content validity", "High concurrent validity"], 0, "Depression items do not look like intelligence tasks to the test-taker, resulting in poor face validity."],
+      [2, 27, "Conducting an empirical study to verify that a published standardized test works properly for students in a specific local school district is termed:", ["Universal validation", "Local validation", "Face validation", "Content blueprinting"], 1, "Local validation evaluates a test's validity within a specific local institution or population."],
+      [2, 28, "All empirical, theoretical, and content-related validity evidence can ultimately be subsumed under:", ["Face validity", "Content validity", "Construct validity", "Predictive validity"], 2, "Construct validity serves as the overarching umbrella for interpreting test scores."],
+      [2, 29, "A new intelligence test correlates at r = +0.85 with the established Stanford-Binet scale. This strong positive correlation demonstrates:", ["Convergent validity", "Divergent validity", "Content bias", "Face validity"], 0, "Convergent validity is shown when a test correlates highly with other measures of the same construct."],
+      [2, 30, "Using the classic rule of thumb of at least 5 respondents per item for a 30-item pilot tryout, what is the minimum sample size?", ["60", "120", "150", "200"], 2, "30 items × 5 subjects per item = 150 subjects minimum."],
+      [2, 31, "Asking whether existing tests already measure the construct, how a new test would improve upon them, and whether it is truly needed addresses:", ["What construct is being measured?", "What item format is optimal?", "How will scores be interpreted?", "Is there a genuine need for this test?"], 3, "Evaluating need is the foundational step in test conceptualization."],
+      [2, 32, "In computerized adaptive testing, 'item branching' refers to:", ["Selecting subsequent test items dynamically based on the examinee's previous responses", "Creating parallel forms from scratch", "Translating items into multiple languages", "Reusing discarded items from old editions"], 0, "Item branching tailors item difficulty or follow-up questions in real time based on prior answers."],
+      [2, 33, "To allow for discarding weak items after item analysis, the initial tryout draft of a test should ideally contain:", ["About twice as many items as the final version", "Half as many items as the final version", "Roughly three times as many items as the final version", "The exact same number of items as the final version"], 2, "Writing roughly 2 to 3 times the final item count ensures enough strong items survive item analysis."],
+      [2, 34, "Identifying a gap in existing burnout scales regarding telemedicine stressors and formulating ideas for a new scale occurs during:", ["Test construction", "Test conceptualization", "Test tryout", "Item analysis"], 1, "Test conceptualization involves identifying the need, defining the construct, and planning the test."],
+      [2, 35, "An exam where any student who demonstrates mastery of set learning standards passes—regardless of classmates' scores—is:", ["Norm-referenced", "Ipsatively scored", "Criterion-referenced", "Comparatively scaled"], 2, "Criterion-referenced tests evaluate performance against an absolute mastery standard."],
+      [2, 36, "The survey item 'I feel respected by my manager and I am happy with my pay' commits which item-writing flaw?", ["Excessive reading level", "Double-barreled item construction", "Acquiescence bias", "Redundant wording"], 1, "Double-barreled items ask two separate questions at once, making responses ambiguous."],
+      [2, 37, "Asking participants to rank 30 ethical statements from 1 (most justifiable) to 30 (least justifiable) employs:", ["Categorical scaling", "Comparative scaling (rank-order)", "Guttman scaling", "Paired comparisons"], 1, "Comparative scaling requires examinees to directly compare and rank stimuli against each other."],
+      [2, 38, "Using smiling, neutral, and frowning face icons on a mood scale for 6-year-olds is effective because:", ["Pictures eliminate ceiling effects", "Graphic rating scales work well for examinees with limited reading or language skills", "Icons convert ordinal data into ratio scales", "Drawings guarantee predictive validity"], 1, "Graphic rating scales visually communicate response options to young children or non-readers."],
+      [2, 39, "Arranging items in ascending order of difficulty while rotating among different content types (e.g., vocabulary, math, analogies) uses a:", ["Cumulative scoring key", "Class scoring system", "Spiral omnibus format", "Branching algorithm"], 2, "A spiral omnibus test cycles through varied item types while gradually increasing difficulty."],
+      [2, 40, "When conducting a preliminary pilot tryout for a 20-item scale, what minimum sample range is commonly recommended?", ["20 to 40 respondents", "100 to 200 respondents", "50 to 100 respondents", "500 or more respondents"], 2, "Pilot studies typically target roughly 50 to 100 participants (or ~5 per item) for initial item statistics."],
+      [2, 41, "The systematic evaluation and measurement of individual differences in how people think, feel, and behave defines:", ["A single personality item", "A personality trait", "Personality assessment", "All of these"], 2, "Personality assessment encompasses the measurement and evaluation of psychological traits, states, and behaviors."],
+      [2, 42, "A cluster of characteristics fitting a distinct category within a classification system is known as a:", ["Personality type", "Personality assessment", "Personality trait", "Personality state"], 0, "Personality typologies group individuals into discrete categories based on shared patterns."],
+      [2, 43, "Which personality pattern is characterized by intense competitiveness, time urgency, impatience, and hostility?", ["Type A", "Type B", "Type C", "Type D"], 0, "Friedman and Rosenman defined Type A behavior by competitiveness, urgency, and impatience."],
+      [2, 44, "Which 52-item self-report inventory was developed to assess Type A versus Type B behavior patterns?", ["MMPI-2", "Jenkins Activity Survey (JAS)", "NEO-PI-R", "MBTI"], 1, "The Jenkins Activity Survey measures Type A coronary-prone behavior."],
+      [2, 45, "An individual's self-concept encompasses all of the following EXCEPT:", ["Core beliefs about oneself", "Personal opinions regarding oneself", "General beliefs about other people", "Perceptions of how others view oneself"], 2, "Self-concept pertains to self-referent beliefs and perceived social appraisals, not general views about others."],
+      [2, 46, "A major vulnerability of self-report personality inventories is that test-takers may:", ["Have zero memory of past events", "Distort answers to engage in impression management", "Refuse to use a #2 pencil", "Complete items too rapidly"], 1, "Self-reports are susceptible to socially desirable responding and impression management."],
+      [2, 47, "A tendency to answer items in a consistent manner (such as always agreeing or always choosing 'neutral') regardless of item content is a:", ["Self-concept", "Response style", "True score", "Construct profile"], 1, "Response styles (e.g., acquiescence, central tendency) are content-independent answering habits."],
+      [2, 48, "Which phrase best characterizes a personality type?", ["A single isolated reflex", "A purely situational reaction", "An identifiable constellation or pattern of traits and states", "An unchangeable genetic marker"], 2, "Types represent recognizable patterns or profiles of multiple traits."],
+      [2, 49, "To corroborate a child's self-report personality results, what is the best clinical practice?", ["Obtain multi-informant behavior ratings from parents and teachers", "Consult only an abstract statistician", "Re-score the exact same sheet twice", "Search social media for diagnostic clues"], 0, "Multi-informant ratings from parents and teachers provide vital cross-situational context for children."],
+      [2, 50, "In the Q-sort technique, how does the examinee complete the assessment?", ["By interpreting inkblots", "By sorting cards printed with descriptive statements into piles from 'most characteristic' to 'least characteristic'", "By finishing incomplete sentence stems", "By answering oral true-false questions"], 1, "Q-sort requires arranging statement cards along a forced-distribution continuum."],
+      [2, 51, "If the Sensation Seeking Scale (SSS) is valid, how would an avid monthly skydiver likely score?", ["Average", "Below average", "Above average", "Extremely low"], 2, "Frequent participation in high-thrill activities like parachuting corresponds to high sensation seeking."],
+      [2, 52, "Which statement accurately reflects psychometric reliability?", ["Reliability is a binary all-or-nothing property", "A test may yield reliable scores in one population/context and unreliable scores in another", "Reliability cannot be calculated for personality scales", "Alternate forms cannot be built for personality inventories"], 1, "Reliability is a property of scores in a specific sample and context, not an immutable trait of the test."],
+      [2, 53, "Which method is UNACCEPTABLE when splitting a test in half to compute split-half reliability?", ["Randomly assigning items to each half", "Putting odd-numbered items in one half and even-numbered items in the other", "Putting the first half of items in one group and the second half in the other", "Placing all easy items in one half and all difficult items in the other"], 3, "Separating easy from hard items creates two non-equivalent halves, artificially distorting reliability."],
+      [2, 54, "Developing a consumer pizza survey using life-term prison inmates and then validating it on those exact same inmates commits which error?", ["Using an inappropriate sample only", "Criterion contamination (and lack of cross-validation on an independent target sample)", "Confusing convergent and discriminant validity", "Violating constitutional law"], 1, "Validating a measure on the exact same developmental sample contaminates the validation criteria."],
+      [2, 55, "Reviewing course objectives, textbook chapters, and lecture notes before writing a final exam directly enhances:", ["Content validity", "Criterion-related validity", "Predictive validity", "Internal consistency"], 0, "Matching test items to the instructional curriculum ensures content validity."],
+      [2, 56, "Correlating test scores with a criterion collected at the same time establishes:", ["Predictive validity", "Construct validity", "Concurrent validity", "Content validity"], 2, "Concurrent validity measures correlation with a simultaneously available criterion."],
+      [2, 57, "An applicant scores 52 where the qualifying cutoff is 50. Which statistic helps the psychologist build a confidence interval around the observed score of 52?", ["Standard error of difference", "Standard error of measurement (SEM)", "Arithmetic mean", "Sample variance"], 1, "The SEM estimates the margin of error around an individual's observed score."],
+      [2, 58, "What primarily distinguishes concurrent validity from predictive validity?", ["The timing of when the criterion data are collected relative to test administration", "The statistical formula used to compute r", "The minimum sample size required", "Both B and C"], 0, "Concurrent data are gathered at the same time; predictive data are gathered in the future."],
+      [2, 59, "Which reliability method is typically the most costly and resource-intensive to develop?", ["Test-retest reliability", "Parallel-forms (alternate-forms) reliability", "Internal consistency reliability", "Spearman's rank correlation"], 1, "Building and equating two full parallel test versions doubles test-development costs."],
+      [2, 60, "In personnel selection, what constitutes a 'false negative'?", ["Hired applicants who passed the test but failed on the job", "Hired applicants who passed the test and succeeded on the job", "Rejected applicants who failed the test and would have failed on the job", "Rejected applicants who scored below the cutoff but would have succeeded if hired"], 3, "A false negative is a capable candidate wrongly rejected by the test."],
+      [2, 61, "A daily cannabis user passes a pre-employment drug screen with a negative result. This inaccurate clearance is a:", ["False positive", "False negative", "True positive hit", "True negative"], 1, "Failing to detect a condition that is actually present is a false negative."],
+      [2, 62, "The Kuder-Richardson Formula 20 (KR-20) is specifically designed for tests composed of dichotomous items such as:", ["Weighted Likert ratings", "True-false (right/wrong) items", "Open-ended essays", "Rank-order lists"], 1, "KR-20 computes internal consistency for dichotomously scored (0/1) items."],
+      [2, 63, "According to the Spearman-Brown prophecy formula, lengthening a test by adding quality homogeneous items will generally cause reliability to:", ["Decrease", "Remain unchanged", "Increase", "Drop to zero"], 2, "Adding parallel items increases test reliability by averaging out random error."],
+      [2, 64, "Vague scoring rules like 'Award credit if the child keeps hands open most of the time' will most directly reduce:", ["Test-retest reliability", "Inter-rater (inter-scorer) reliability", "Alternate-forms reliability", "Parallel-forms reliability"], 1, "Ambiguous scoring criteria cause different examiners to score the same behavior inconsistently."],
+      [2, 65, "When deciding how a new test will be administered, a developer may determine that:", ["It will be administered individually", "It will be administered in groups", "It can be administered either individually or in groups", "None of these"], 2, "Depending on purpose, tests may be designed for individual, group, or dual administration."],
+      [2, 66, "When deciding whether to construct multiple parallel forms of a new test, a major practical constraint is:", ["Development and standardization costs", "Face validity", "Print font selection", "Item order"], 0, "Creating multiple equivalent forms substantially increases development time and financial expense."],
+      [2, 67, "Which factor is NOT a standard consideration for test item writers?", ["Whether the future examiner will be male or female", "Which item formats to utilize", "How many draft items to write", "What content domains to cover"], 0, "Examiner gender is not an item-writing design parameter."],
+      [2, 68, "When adapting an established instrument for a new population to verify its hypothesized factor structure, which technique is commonly used?", ["Confirmatory Factor Analysis (CFA)", "Exploratory Factor Analysis (EFA)", "KR-21", "Split-half correlation"], 0, "CFA tests whether an existing theoretical factor model fits the adapted scale's data."],
+      [2, 69, "In your course module key referencing Browne (1995) for pilot study sample sizing, the marked option is:", ["30", "50", "40", "20"], 1, "Marked as B (50) per your verified key (note: Browne 1995 also discusses 30 as a flat rule of thumb)."],
+      [2, 70, "Combining three distinct scales (Cognitive, Motor, Behavior) that measure different constructs into one single index would be inappropriate for estimating:", ["Alternate-forms reliability", "Test-retest reliability", "Internal consistency reliability", "Inter-rater reliability"], 2, "Internal consistency assumes item homogeneity; combining heterogeneous domains violates this assumption."],
+      [2, 71, "Which finding provides strong convergent validity evidence for a new scale measuring fear of cats?", ["A strong positive correlation with an existing validated fear-of-cats scale", "A weak correlation with a general anxiety scale", "A low correlation with fear of dogs", "Both A and B"], 0, "Correlating strongly with another established measure of the exact same construct shows convergent validity."],
+      [2, 72, "Correlating high school SAT scores with freshman college GPA earned a year later demonstrates:", ["Content validity", "Predictive criterion-related validity", "Concurrent criterion-related validity", "Face validity"], 1, "Using pre-admission scores to forecast future academic GPA is predictive validity."],
+      [2, 73, "What do the numbers '20' and '21' signify in the formulas KR-20 and KR-21?", ["Constants in the denominator", "Constants in the numerator", "The sequential formula numbers in Kuder and Richardson's 1937 paper", "The authors' ages"], 2, "They simply refer to Equations 20 and 21 in Kuder & Richardson's landmark 1937 article."],
+      [2, 74, "An exceptionally high Cronbach's alpha exceeding .98 often warns that:", ["The items are completely unrelated", "Several items are overly redundant and ask the exact same thing repeatedly", "The scale lacks reliability", "The test is biased against high scorers"], 1, "Alpha > .95–.98 frequently signals item redundancy rather than broad construct coverage."],
+      [2, 75, "Under Classical Test Theory, an examinee's observed score (X) is conceptualized as the sum of:", ["True score alone", "True score plus random fluctuations only", "True score minus variance", "The examinee's true score and measurement error (T + E)"], 3, "The fundamental CTT equation is Observed Score = True Score + Error."],
+      [2, 76, "Which of the following can contribute to measurement error variance?", ["Item sampling differences", "Environmental conditions such as room noise or temperature", "Examinee states such as fatigue, anxiety, or medication", "All of these"], 3, "Item sampling, environmental distractions, and examinee fluctuations all generate error variance."],
+      [2, 77, "A passing threshold determined by comparison with a normative group's percentile distribution rather than a fixed mastery standard is a:", ["Relative cut score", "Absolute cut score", "Criterion-referenced cut score", "Content-mapped score"], 0, "Relative cut scores depend on how examinees perform relative to one another."],
+      [2, 78, "Which procedure is NOT a valid way to assess the validity of a psychological test?", ["Comparing scores with other validated instruments", "Evaluating content coverage against a blueprint", "Inspecting only the raw percentage of passing vs. failing students", "Testing theoretical predictions about group differences"], 2, "Pass/fail percentages do not establish whether the test measures its intended construct."],
+      [2, 79, "Comparing test scores against external behavioral metrics or other test scores is primarily used to establish:", ["Content validity", "Face validity", "Criterion-related validity", "Split-half reliability"], 2, "Criterion-related validity links test scores to external criterion measures."],
+      [2, 80, "When a new happiness scale correlates strongly with other happiness measures but shows near-zero correlation with sadness scales, it demonstrates:", ["Convergent and discriminant validity, respectively", "Homogeneous and concurrent validity", "Discriminant and convergent validity", "Concurrent and predictive validity"], 0, "Correlating with similar constructs is convergent validity; not correlating with distinct constructs is discriminant validity."],
+      [2, 81, "Which source of error affects alternate-forms reliability but does NOT affect test-retest reliability (where the exact same form is given twice)?", ["Examinee fatigue", "Practice effects", "Memory carryover", "Item sampling differences across forms"], 3, "Because test-retest uses the identical items twice, item sampling variance occurs only across different forms."],
+      [2, 82, "Compared with test-retest or parallel-forms methods, split-half reliability requires only a single administration, thereby minimizing:", ["Time and financial expense", "Internal consistency", "Construct validity", "Scoring accuracy"], 0, "Split-half reliability avoids the cost and time of scheduling a second testing session."],
+      [2, 83, "Based on the formula SEM = SD × √(1 - r), as a test's reliability (r) increases, the standard error of measurement:", ["Increases", "Stays constant", "Decreases", "Fluctuates randomly"], 2, "Higher reliability shrinks the standard error of measurement, yielding more precise score estimates."],
+      [2, 84, "Correlating scores on 'Form A' and 'Form B' of a vocabulary test yields an estimate of:", ["Test-retest reliability", "Inter-rater reliability", "Alternate-forms (parallel-forms) reliability", "Internal consistency"], 2, "Comparing two equivalent forms measures alternate-forms reliability."],
+      [2, 85, "Which of the following is a potential source of error variance in psychological testing?", ["Test administration variations", "Test interpretation subjectivity", "Test scoring mistakes", "All are possible sources of error variance"], 3, "Administration, scoring, and interpretation can all introduce measurement error."],
+      [2, 86, "Which statement regarding test-retest reliability is FALSE?", ["Reliability coefficients of .80 or higher are generally desirable", "Memory of previous answers can artificially inflate stability coefficients", "Test-retest reliability is always the single best reliability method for every test", "It works best for stable traits expected to remain constant over time"], 2, "No single reliability estimate is universally 'best'; the choice depends on the construct and test design."],
+      [2, 87, "Note: Reviewing a scale to see if it appears to measure extroversion is conceptually face/content validity, though your verified midterm key #87 marks:", ["Concurrent", "Content", "Construct", "Predictive"], 2, "Recorded as C (construct) per your verified midterm key."],
+      [2, 88, "Demonstrating that a measure does NOT correlate with variables theoretically unrelated to it establishes:", ["Convergent validity", "Discriminant (divergent) validity", "Concurrent validity", "Predictive validity"], 1, "Discriminant validity confirms a test is not confounded by unrelated traits."],
+      [2, 89, "To shorten a lengthy questionnaire while preserving internal consistency, a researcher can inspect 'alpha if item deleted' by calculating:", ["Split-half reliability", "Inter-rater agreement", "Cronbach's alpha", "KR-20 only"], 2, "Cronbach's alpha item-total statistics identify weak items whose removal maintains or improves reliability."],
+      [2, 90, "Administering Holland's Self-Directed Search (SDS) to categorize a student into RIASEC career types uses:", ["State anxiety tracking", "Personality type assessment via a structured taxonomy", "Empirical criterion keying", "Idiographic Q-sort ranking"], 1, "Holland's RIASEC model classifies vocational personalities into six structured types."],
+      [2, 91, "Requiring job applicants to choose between two equally desirable statements ('I enjoy leading teams' vs. 'I enjoy analyzing spreadsheets') uses which format to curb faking?", ["Semantic differential", "Adjective checklist", "Forced-choice format", "Sentence completion"], 2, "Forced-choice items pair equally desirable options to reduce social desirability bias."],
+      [2, 92, "Experiencing acute nervousness and a racing heart only while giving a public speech—despite being calm otherwise—illustrates:", ["A personality trait", "A personality state", "A response style", "An ipsative profile"], 1, "A personality state is a temporary emotional condition triggered by a specific situation."],
+      [2, 93, "A markedly elevated L (Lie) Scale score on the MMPI-2 typically indicates that the test-taker is:", ["Exaggerating severe psychopathology ('faking bad')", "Answering completely at random", "Engaging in naive impression management to appear overly virtuous ('faking good')", "Omitting dozens of items"], 2, "The MMPI-2 L scale detects unsophisticated attempts to claim unrealistic moral virtue ('faking good')."],
+      [2, 94, "When a parent reports behavioral problems at home on the PIC-2 while a teacher reports smooth behavior at school, Achenbach's research suggests:", ["The parent's report must be discarded", "The teacher's report is invalid", "Rater discrepancies reflect genuine situational differences in how the child behaves across environments", "The test lacks internal consistency"], 2, "Informant discrepancies often reflect real behavioral variation across home versus classroom contexts."],
+      [2, 95, "Selecting test items purely because they statistically differentiate a diagnosed clinical group from a non-clinical control group is called:", ["Rational/theoretical keying", "Factor analytic reduction", "Empirical criterion keying", "Idiographic Q-sorting"], 2, "Empirical criterion keying (used in the MMPI) retains items based on empirical group discrimination."],
+      [2, 96, "Believing that a vague, generic personality description ('You have unused potential...') applies uniquely and accurately to oneself illustrates:", ["The Barnum effect", "Social desirability bias", "Non-acquiescence", "The halo effect"], 0, "The Barnum effect is the tendency to accept vague, universally applicable statements as personally tailored."],
+      [2, 97, "Which personality inventory was specifically constructed to assess normal-range interpersonal traits like Dominance, Responsibility, and Self-Control?", ["MMPI-2", "Blacky Pictures Test", "California Psychological Inventory (CPI 434)", "State-Trait Anxiety Inventory (STAI)"], 2, "The CPI focuses on everyday 'folk concepts' and normal personality functioning rather than clinical disorders."],
+      [2, 98, "In Carl Rogers' client-centered therapy, having a client sort Q-sort cards once for 'who I am now' and once for 'who I wish to be' measures the gap between:", ["Instrumental and terminal values", "Type A and Type B behavior", "Actual self and ideal self", "Nomothetic and idiographic traits"], 2, "Congruence between the actual self and ideal self is a central indicator of psychological adjustment in Rogerian theory."],
+      [2, 99, "Which theorist pioneered the factor-analytic reduction of personality descriptors into 16 primary source traits?", ["Starke Hathaway & J. C. McKinley", "Raymond Cattell", "Paul Costa & Robert McCrae", "Meyer Friedman & Ray Rosenman"], 1, "Raymond Cattell developed the 16PF using factor analysis."],
+      [2, 100, "An executive displaying intense competitiveness, impatience, constant time urgency, and high achievement drive exhibits a:", ["Type B personality", "Conventional vocational type", "Type A personality", "Introverted state"], 2, "Competitiveness, urgency, and impatience are hallmark traits of the Type A pattern."],
+
+      // ==================== SECTION 3: PROJECTIVE TECHNIQUES, INTELLIGENCE, & DYNAMIC ASSESSMENT (100 ITEMS) ====================
+      [3, 1, "In classical Freudian psychoanalytic theory, the defense mechanism of 'projection' involves:", ["Pushing painful memories out of conscious awareness", "Attributing one's own unacceptable feelings, impulses, or traits onto external people or stimuli", "Channeling unconscious wishes into dream symbols", "Displacing anger onto a less threatening target"], 1, "Projective tests rely on the hypothesis that people project inner needs and conflicts onto ambiguous stimuli."],
+      [3, 2, "What is a defining hallmark of projective personality instruments?", ["They rely on rigid, closed-ended multiple-choice questions", "They require purely numerical calculations", "They present ambiguous, unstructured stimuli allowing wide freedom of response", "They measure only academic achievement"], 2, "Unstructured, ambiguous stimuli minimize external cues so responses reflect internal personality dynamics."],
+      [3, 3, "Showing an examinee an inkblot and asking 'What might this be?' exemplifies which category of projective technique?", ["Completion technique", "Association technique", "Construction technique", "Expressive technique"], 1, "Association techniques ask the examinee to respond with the first image or word associated with a stimulus."],
+      [3, 4, "Asking a test-taker to finish incomplete prompts such as 'I feel happiest when ___' utilizes which projective method?", ["Expressive technique", "Construction technique", "Choice/ordering technique", "Completion technique"], 3, "Completion techniques provide partial stimuli (like sentence stems) for the examinee to finish."],
+      [3, 5, "Instructing a child to draw a picture of their family engaged in an activity illustrates which projective category?", ["Expressive technique", "Association technique", "Completion technique", "Choice technique"], 0, "Expressive techniques focus on how the examinee expresses themselves through drawing, play, or movement."],
+      [3, 6, "Which projective category requires the examinee to create an imaginative story with a beginning, middle, and end based on a picture?", ["Association", "Completion", "Construction", "Choice/Ordering"], 2, "Construction techniques (such as the TAT) require producing or constructing a story or narrative."],
+      [3, 7, "Into which projective category does the Lüscher Color Test fall?", ["Expressive", "Choice/Ordering", "Completion", "Construction"], 1, "Choice/ordering techniques ask examinees to rank or select stimuli (like color cards) by preference."],
+      [3, 8, "What is the most clinically appropriate guideline for interpreting projective test responses?", ["Treat single responses as definitive psychiatric diagnoses", "Assume every symbol carries a rigid, universal meaning", "View interpretations as clinical hypotheses to be corroborated with other data", "Base personality conclusions on a single isolated drawing detail"], 2, "Projective findings generate hypotheses that must be integrated with interviews, history, and objective tests."],
+      [3, 9, "Which classic projective instrument uses 10 symmetrical inkblot cards?", ["Thematic Apperception Test (TAT)", "Rorschach Inkblot Test", "Draw-A-Person Test (DAP)", "Sacks Sentence Completion Test (SSCT)"], 1, "Hermann Rorschach published the 10-card inkblot test in 1921."],
+      [3, 10, "What task is required of an examinee taking the Thematic Apperception Test (TAT)?", ["Ranking colored rectangles by preference", "Finishing 60 incomplete sentences", "Telling dramatic stories about ambiguous social pictures", "Drawing a house, a tree, and a person"], 2, "Murray's TAT asks examinees to tell stories about what led up to, is happening, and will result in each picture."],
+      [3, 11, "Who created the original Draw-A-Man test in 1926?", ["Karen Machover", "Florence Goodenough", "Hermann Rorschach", "Joseph Sacks"], 1, "Florence Goodenough developed the Draw-A-Man test in 1926."],
+      [3, 12, "What psychological construct was Goodenough's 1926 Draw-A-Man test originally designed to measure?", ["Emotional trauma", "Unconscious neurotic conflicts", "Children's intellectual maturity and cognitive ability", "Peer social status"], 2, "Goodenough scored drawing detail and proportion to estimate children's intellectual development."],
+      [3, 13, "Which clinician adapted human figure drawings into a projective personality assessment (the Draw-A-Person Test)?", ["Florence Goodenough", "Dale Harris", "Karen Machover", "Hermann Ebbinghaus"], 2, "Karen Machover pioneered the projective personality interpretation of human figure drawings in 1949."],
+      [3, 14, "How is Karen Machover's approach to interpreting the Draw-A-Person Test best characterized?", ["Strictly quantitative norm-referenced scoring", "Qualitative and clinical-interpretive", "Experimental psychophysics", "Operant behavioral conditioning"], 1, "Machover emphasized qualitative analysis of figure features, placement, and clinical themes."],
+      [3, 15, "Which researcher developed a standardized scoring system of 30 emotional indicators for children's human figure drawings?", ["Burns and Kaufman", "Elizabeth Koppitz", "Sacks and Levy", "Binet and Simon"], 1, "Elizabeth Koppitz identified 30 emotional indicators in children's human figure drawings."],
+      [3, 16, "Robert Burns and S. Harvard Kaufman are best known for developing which projective drawing technique?", ["Rorschach Inkblot Test", "Kinetic Family Drawing (KFD)", "Draw-A-Man Test", "Sacks Sentence Completion Test"], 1, "Burns and Kaufman introduced the Kinetic Family Drawing, asking children to draw everyone in their family doing something."],
+      [3, 17, "What standard materials are typically provided when administering the Draw-A-Person (DAP) Test?", ["Construction paper and wax crayons", "Unlined 8½ × 11-inch white paper and a #2 pencil with an eraser", "A digital tablet and stylus", "Pre-printed picture cards and markers"], 1, "Standard DAP administration uses blank 8½ × 11-inch paper and a #2 pencil."],
+      [3, 18, "Once an examinee finishes drawing the first human figure on the DAP, what is the standard next instruction?", ["Draw the exact same figure a second time", "Draw a house and a tree", "Draw a person of the opposite sex on a fresh sheet", "Write a three-paragraph autobiography"], 2, "After drawing one person, the examinee is asked to draw a person of the opposite sex."],
+      [3, 19, "During DAP administration, what should the examiner carefully record?", ["Only the completed final drawing", "The sequence of body parts drawn, spontaneous comments, and behavioral demeanor", "Only the count of eraser smudges", "Only total completion time in seconds"], 1, "Process observations—such as sequence, hesitations, erasures, and verbal remarks—are crucial for clinical interpretation."],
+      [3, 20, "In traditional projective DAP interpretation, the head of the figure is symbolically linked to:", ["Physical grounding and security", "Intellectual aspirations, power, and rational control", "Social dominance over peers", "Motor impulsivity"], 1, "Traditional DAP hypotheses associate the head with intellect, fantasy, and ego control."],
+      [3, 21, "In traditional DAP interpretation, heavy emphasis or teeth drawn in the mouth is often interpreted as reflecting:", ["Oral aggressiveness or dependency themes", "Superior physical athleticism", "Emotional stability", "High verbal IQ"], 0, "Teeth or pronounced mouths are traditionally linked to oral aggression or verbal hostility."],
+      [3, 22, "Which body parts are traditionally interpreted in the DAP as symbolizing contact with the environment and interpersonal reach?", ["Hair", "Nose", "Arms and hands", "Chin"], 2, "Arms and hands represent reaching out to the environment and interacting with others."],
+      [3, 23, "In traditional DAP interpretation, the legs and feet symbolize:", ["Abstract reasoning", "Feelings of stability, security, and footing in reality", "Oral dependency", "Verbal fluency"], 1, "Legs and feet support the body and traditionally symbolize emotional grounding and security."],
+      [3, 24, "Frequent, heavy erasing on a DAP drawing is traditionally hypothesized to indicate:", ["Conflict, uncertainty, and anxiety regarding that body area", "Superior artistic intelligence", "Optimal social adjustment", "Complete self-confidence"], 0, "Excessive erasing suggests dissatisfaction, anxiety, or conflict around the drawn feature."],
+      [3, 25, "In traditional DAP analysis, the heaviness or lightness of pencil pressure is associated with:", ["Overall energy level and assertiveness", "Specific career interests", "Fluid intelligence", "Birth order"], 0, "Heavy strokes are traditionally linked to high energy or tension, while faint lines suggest low energy or timidity."],
+      [3, 26, "Drawing a tiny human figure (under 2 inches tall) is listed as an emotional indicator in the system developed by:", ["Sigmund Freud", "Elizabeth Koppitz", "Karen Machover", "Dale Harris"], 1, "Tiny figure size is one of Koppitz's 30 emotional indicators (often linked to insecurity or withdrawal)."],
+      [3, 27, "Which feature is recognized as a Koppitz emotional indicator on children's human figure drawings?", ["Symmetrical arms", "Shading of the face", "Smooth, consistent pencil lines", "Age-appropriate proportions"], 1, "Face shading is a classic Koppitz emotional indicator associated with anxiety or poor self-concept."],
+      [3, 28, "Who authored the Sacks Sentence Completion Test (SSCT)?", ["Joseph M. Sacks and Sidney Levy", "Florence Goodenough and Dale Harris", "Robert Burns and S. Harvard Kaufman", "Alfred Binet and Théodore Simon"], 0, "Joseph Sacks and Sidney Levy developed the SSCT at the New York Veterans Administration."],
+      [3, 29, "How many sentence stems make up the standard Sacks Sentence Completion Test (SSCT)?", ["30 items", "40 items", "50 items", "60 items"], 3, "The SSCT consists of 60 incomplete sentence stems covering 15 attitudes across 4 broad areas."],
+      [3, 30, "Which of the following is NOT one of the four major adjustment areas evaluated by the SSCT?", ["Family", "Sex / Interpersonal relationships", "Intelligence", "Self-concept"], 2, "The SSCT assesses Family, Sex, Interpersonal Relationships, and Self-Concept—not intelligence."],
+      [3, 31, "An assessment designed to evaluate knowledge and skills a person has already acquired through formal instruction is an:", ["Aptitude test", "Achievement test", "Personality inventory", "Vocational interest blank"], 1, "Achievement tests measure past learning and mastery of taught material."],
+      [3, 32, "An assessment designed to forecast an individual's capacity or potential to learn and succeed in a future endeavor is an:", ["Achievement test", "Personality test", "Aptitude test", "Diagnostic mental status exam"], 2, "Aptitude tests estimate future learning potential and readiness."],
+      [3, 33, "Which statement accurately contrasts achievement tests with aptitude tests?", ["Achievement tests predict innate potential, whereas aptitude tests measure school grades", "Achievement tests evaluate already-acquired knowledge and skills, whereas aptitude tests estimate future learning potential", "Both instruments assess purely unconscious personality traits", "There is no conceptual difference between past learning and future potential"], 1, "Achievement looks backward at what has been learned; aptitude looks forward at potential to benefit from training."],
+      [3, 34, "Taking a comprehensive final exam covering lessons taught over a 16-week semester is an example of:", ["Aptitude testing", "Achievement testing", "Interest profiling", "Projective assessment"], 1, "Course finals measure mastery of previously taught curriculum content."],
+      [3, 35, "Administering a mechanical reasoning and spatial test to screen applicants for an engineering training program illustrates:", ["Achievement testing", "Aptitude testing", "Clinical diagnosis", "Personality typing"], 1, "Predicting readiness to succeed in upcoming training is the purpose of aptitude testing."],
+      [3, 36, "Raymond Cattell's theory divides general cognitive ability into which two major components?", ["Verbal and performance IQ", "Fluid intelligence (Gf) and crystallized intelligence (Gc)", "Emotional and social intelligence", "Conscious and unconscious intellect"], 1, "Cattell proposed Fluid Intelligence (Gf) and Crystallized Intelligence (Gc)."],
+      [3, 37, "Fluid intelligence (Gf) is best defined as the capacity to:", ["Recite memorized historical dates", "Reason logically and solve novel problems independent of prior schooling", "Define advanced vocabulary words", "Recall arithmetic multiplication tables"], 1, "Fluid intelligence involves abstract, flexible reasoning in unfamiliar situations."],
+      [3, 38, "Crystallized intelligence (Gc) refers to:", ["Speed of visual reflex reactions", "Accumulated knowledge, vocabulary, and skills acquired through education and cultural experience", "Solving brand-new nonverbal mazes", "Sensory memory capacity"], 1, "Crystallized intelligence reflects stored cultural knowledge and learned verbal/academic skills."],
+      [3, 39, "Solving a completely unfamiliar abstract pattern puzzle relies primarily on:", ["Crystallized intelligence", "Fluid intelligence", "Emotional intelligence", "Kinesthetic memory"], 1, "Novel abstract problem-solving is the hallmark of fluid intelligence."],
+      [3, 40, "Recalling definitions of learned vocabulary words and historical facts draws primarily upon:", ["Fluid intelligence", "Crystallized intelligence", "Sensory acuity", "Motor coordination"], 1, "Stored verbal knowledge exemplifies crystallized intelligence."],
+      [3, 41, "In Charles Spearman's two-factor theory, the broad general mental energy underlying all cognitive tasks is denoted as:", ["g", "s", "IQ", "EQ"], 0, "Spearman designated the general intelligence factor as 'g'."],
+      [3, 42, "In Spearman's model, an ability unique to a single specific task is represented by:", ["g", "s", "gf", "gc"], 1, "Task-specific abilities are labeled 's' factors."],
+      [3, 43, "Which psychologist formulated the distinction between fluid and crystallized intelligence?", ["Raymond Cattell", "Sigmund Freud", "Jean Piaget", "Carl Rogers"], 0, "Raymond Cattell (later expanded with John Horn) introduced Gf-Gc theory."],
+      [3, 44, "Recognizing the underlying progression rule in a series of geometric shapes demonstrates:", ["Fluid reasoning", "Crystallized knowledge", "Emotional regulation", "Academic achievement"], 0, "Inductive reasoning with novel figural patterns measures fluid reasoning."],
+      [3, 45, "Which task is a classic example of nonverbal cognitive reasoning?", ["Defining abstract nouns", "Interpreting cultural proverbs", "Completing a visual pattern matrix", "Listing state capitals"], 2, "Visual matrix completion (like Raven's Progressive Matrices) requires no verbal language."],
+      [3, 46, "What defines an 'individual' intelligence test?", ["Hundreds of students tested in an auditorium", "One examinee tested one-on-one by a trained examiner", "Examinees grading their own booklets", "Zero interaction between tester and client"], 1, "Individual tests are administered one-on-one by a qualified clinician."],
+      [3, 47, "What is a major clinical advantage of individual intelligence testing over group testing?", ["It is always faster to administer", "It enables the examiner to build rapport, observe behavior, and monitor effort closely", "It requires no specialized examiner training", "It tests thousands of people at once"], 1, "One-on-one administration provides rich qualitative observations of problem-solving style and attention."],
+      [3, 48, "How are 'group' intelligence tests characterized?", ["One examinee per room", "Many examinees assessed simultaneously in a single session", "Oral responses recorded individually by hand", "Flexible, untimed clinical interviewing"], 1, "Group tests efficiently evaluate large numbers of examinees at once."],
+      [3, 49, "Compared with one-on-one clinical scales, group tests offer the practical benefit of:", ["Greater clinical flexibility", "Assessing many individuals simultaneously at lower cost per person", "Continuous behavioral observation of every examinee", "Eliminating reading requirements"], 1, "Group tests maximize administrative efficiency for large-scale screening."],
+      [3, 50, "A test organization method in which examinees earn numerical points or credits for each item answered correctly is a:", ["Performance scale", "Point scale", "Age scale", "Rating scale"], 1, "Point scales (introduced by Yerkes and adopted by Wechsler) award points per item rather than grouping items by mental age."],
+      [3, 51, "Tasks requiring examinees to assemble blocks, solve mazes, or manipulate objects rather than give spoken answers belong to a:", ["Point scale", "Performance scale", "Verbal comprehension scale", "Likert rating scale"], 1, "Performance scales assess nonverbal, motor-manipulative problem solving."],
+      [3, 52, "Which Wechsler intelligence battery is designed specifically for adolescents and adults (ages 16 to 90)?", ["WAIS (Wechsler Adult Intelligence Scale)", "WISC", "WPPSI", "WRAT"], 0, "The WAIS is the standard Wechsler scale for adults."],
+      [3, 53, "Who is the target population for the Wechsler Intelligence Scale for Children (WISC)?", ["Adults over 18", "School-aged children and adolescents", "Toddlers under age 2", "Geriatric patients only"], 1, "The WISC evaluates intellectual functioning in school-aged children."],
+      [3, 54, "Which age group is assessed by the Wechsler Preschool and Primary Scale of Intelligence (WPPSI)?", ["Preschool and young children (roughly ages 2½ to 7)", "High school seniors", "College students", "Older adults"], 0, "The WPPSI is tailored for preschoolers and early elementary children."],
+      [3, 55, "Which Wechsler edition covers children from age 6 years, 0 months through 16 years, 11 months?", ["WAIS-III", "WISC-IV", "WPPSI-R", "WRAT-4"], 1, "The WISC-IV spans ages 6:0 to 16:11."],
+      [3, 56, "Which individual cognitive battery was developed by Alan and Nadeen Kaufman for children aged 2½ to 12½ years?", ["Kaufman Assessment Battery for Children (K-ABC)", "WAIS-IV", "Jenkins Activity Survey", "Rorschach Inkblot Test"], 0, "The K-ABC evaluates cognitive processing and achievement in children aged 2½ to 12½."],
+      [3, 57, "Grounded in Luria's neuropsychological model, the Kaufman Assessment Battery for Children (K-ABC) organizes mental processing into:", ["Family, sex, and self-concept", "Sequential processing and simultaneous processing", "Oral and anal stages", "Introversion and extroversion"], 1, "The K-ABC distinguishes step-by-step sequential processing from holistic simultaneous processing."],
+      [3, 58, "Which brief screening instrument estimates grade-level achievement in word reading, spelling, and math computation?", ["WRAT-4 (Wide Range Achievement Test 4)", "WAIS-III", "MMPI-2", "Rorschach"], 0, "The WRAT-4 quickly measures fundamental academic skills in reading, spelling, and arithmetic."],
+      [3, 59, "What cognitive skill does the Peabody Picture Vocabulary Test (PPVT) primarily measure?", ["Receptive hearing vocabulary", "Fine motor dexterity", "Projective personality traits", "Family attachment"], 0, "The PPVT assesses receptive vocabulary by having examinees point to the picture matching a spoken word."],
+      [3, 60, "Which nonverbal intelligence measure was created by Raymond Cattell to minimize cultural and linguistic bias?", ["IPAT Culture-Fair Intelligence Test", "Sacks Sentence Completion Test", "Thematic Apperception Test", "Kinetic Family Drawing"], 0, "Cattell's IPAT Culture-Fair Intelligence Test uses nonverbal figural tasks to reduce cultural loading."],
+      [3, 61, "How many nonverbal subtests (Series, Classifications, Matrices, Conditions) make up each scale of the IPAT Culture-Fair Intelligence Test?", ["Two", "Three", "Four", "Six"], 2, "Each form of the IPAT Culture-Fair test contains four nonverbal subtests."],
+      [3, 62, "What is the primary goal of a 'culture-fair' intelligence test?", ["To test advanced English literature", "To minimize the confounding effects of language, formal schooling, and cultural background", "To eliminate standardized timing", "To uncover unconscious trauma"], 1, "Culture-fair tests aim to measure fluid reasoning without penalizing examinees from different linguistic or cultural backgrounds."],
+      [3, 63, "Which completely nonverbal performance scale was originally developed to assess deaf, hearing-impaired, and non-English-speaking children?", ["Leiter International Performance Scale", "Sacks Sentence Completion Test", "Lüscher Color Test", "Jenkins Activity Survey"], 0, "The Leiter scale requires no spoken instructions or verbal responses, making it ideal for special populations."],
+      [3, 64, "The Columbia Mental Maturity Scale—requiring only a pointing or head-nod response—was designed primarily for:", ["Children with cerebral palsy, speech impairments, or special needs", "Corporate executive screening", "Adult career counseling", "Projective personality analysis"], 0, "The Columbia Mental Maturity Scale assesses reasoning in children with motor or verbal disabilities."],
+      [3, 65, "Which instrument is an individual nonverbal ability test suited for special populations with communication barriers?", ["Leiter International Performance Scale", "Thematic Apperception Test", "Lüscher Color Test", "Kinetic Family Drawing"], 0, "The Leiter scale evaluates cognitive ability without requiring verbal expression."],
+      [3, 66, "Which specialized instrument was designed to diagnose specific psycholinguistic and language-processing strengths and weaknesses in children?", ["Illinois Test of Psycholinguistic Abilities (ITPA)", "Rorschach Inkblot Test", "Jenkins Activity Survey", "Draw-A-Person Test"], 0, "The ITPA evaluates auditory, visual, and verbal communication channels in children."],
+      [3, 67, "Measuring a candidate's potential to benefit from future specialized instruction is the primary aim of:", ["Achievement testing", "Aptitude testing", "Personality inventorying", "Projective drawing"], 1, "Aptitude tests gauge capacity to acquire new skills given training."],
+      [3, 68, "Which form of validity is most critical for academic achievement tests?", ["Predictive criterion validation", "Content validation", "Face validity alone", "Discriminant validity alone"], 1, "Achievement tests must accurately sample the taught curriculum, making content validity paramount."],
+      [3, 69, "Which validation procedure is most essential for evaluating the usefulness of an aptitude test?", ["Content validation", "Predictive criterion-related validation", "Face validity alone", "Split-half reliability alone"], 1, "Because aptitude tests forecast future performance, predictive criterion validation is critical."],
+      [3, 70, "Earning a high exam score because you thoroughly studied the material taught in class reflects:", ["Innate aptitude", "Academic achievement", "Personality type", "Sensory acuity"], 1, "Performance resulting from prior classroom instruction demonstrates achievement."],
+      [3, 71, "How does 'dynamic assessment' fundamentally differ from traditional 'static assessment'?", ["It measures only unassisted baseline scores", "It embeds examiner feedback, coaching, and interaction into testing to evaluate learning potential", "It eliminates all structured tasks", "It prohibits giving any hints or instruction"], 1, "Dynamic assessment uses a test-teach-retest format to observe how a learner responds to instruction."],
+      [3, 72, "For which population was dynamic assessment originally pioneered?", ["Retired older adults", "Children (especially those from disadvantaged backgrounds or with learning difficulties)", "Corporate CEOs", "Olympic athletes"], 1, "Feuerstein and Vygotsky-inspired dynamic assessment began with children to uncover hidden learning potential."],
+      [3, 73, "Across what age range can dynamic assessment methodologies be applied today?", ["Infants and toddlers only", "Test-takers of virtually any age", "University students exclusively", "Only individuals with physical disabilities"], 1, "Dynamic assessment principles can be adapted for learners across the entire lifespan."],
+      [3, 74, "Which Russian developmental psychologist introduced the concept of the Zone of Proximal Development (ZPD)?", ["Sigmund Freud", "Lev Vygotsky", "Raymond Cattell", "Alfred Binet"], 1, "Lev Vygotsky formulated the Zone of Proximal Development."],
+      [3, 75, "How is Vygotsky's Zone of Proximal Development (ZPD) defined?", ["The distance between what a learner can do independently and what they can achieve with skilled guidance", "The gap between verbal IQ and performance IQ", "The highest raw score achievable on a test", "The difference between two norm groups"], 0, "The ZPD represents emerging skills that can be mastered with scaffolding from a teacher or peer."],
+      [3, 76, "A child struggles to solve an algebra equation alone but solves it easily after the teacher offers a strategic hint. This illustrates:", ["Crystallized vocabulary", "The Zone of Proximal Development (ZPD)", "Test-retest stability", "Norm-referenced grading"], 1, "Succeeding with guided hints places the task squarely within the student's ZPD."],
+      [3, 77, "Providing temporary, structured hints and guided practice to help a student master a challenging skill represents:", ["Summative grading", "Scaffolding / support within the learner's ZPD", "Static standardized testing", "Normative scaling"], 1, "Guided support within the ZPD enables learners to bridge the gap to independent mastery."],
+      [3, 78, "During dynamic assessment, what is the examiner's primary focus?", ["Only the examinee's initial unassisted score", "How the examinee modifies strategies and improves in response to teaching and prompts", "The examinee's Rorschach inkblot determinants", "Counting total errors without intervention"], 1, "Dynamic assessment focuses on cognitive modifiability and responsiveness to mediation."],
+      [3, 79, "An examiner administers a pretest, teaches a problem-solving strategy, and then gives a parallel posttest to measure gain. This procedure is:", ["Static assessment", "Dynamic assessment", "Norm-referenced summative testing", "Projective assessment"], 1, "The test–teach–retest paradigm is the classic format of dynamic assessment."],
+      [3, 80, "Traditional standardized testing that follows rigid scripts and forbids examiner coaching or feedback is termed:", ["Dynamic assessment", "Static assessment", "Therapeutic assessment", "Formative scaffolding"], 1, "Static assessment captures unassisted performance at a single point in time without intervention."],
+      [3, 81, "An achievement test is specifically constructed to measure:", ["Unlearned innate potential only", "Developed academic knowledge and acquired skills", "Repressed unconscious drives", "Big Five personality traits"], 1, "Achievement tests quantify what an individual has learned through instruction and practice."],
+      [3, 82, "Which of the following is the clearest example of an achievement test?", ["A final exam covering chapters taught during a psychology course", "A test forecasting future pilot training success", "A vocational interest survey", "A sentence completion test"], 0, "A course final directly assesses mastery of taught instructional content."],
+      [3, 83, "A standardized battery assessing reading comprehension and math skills mastered by 5th graders is an:", ["Aptitude test", "Achievement test", "Personality inventory", "Dynamic screening tool"], 1, "Grade-level academic batteries measure curriculum-based achievement."],
+      [3, 84, "What is the primary purpose of an aptitude test?", ["To audit past classroom grades", "To predict an individual's potential to succeed in future training or work", "To diagnose mood disorders", "To evaluate family dynamics"], 1, "Aptitude tests estimate future capability and readiness to learn."],
+      [3, 85, "Which well-known exam is cited as a multiple-aptitude test battery assessing verbal and mathematical reasoning for college readiness?", ["Scholastic Assessment Test (SAT)", "Rorschach Inkblot Test", "Sacks Sentence Completion Test", "Draw-A-Person Test"], 0, "The SAT functions as a multiple-aptitude assessment predicting college academic performance."],
+      [3, 86, "When a teacher gives a unit test to verify whether students learned the week's lessons, the primary goal is:", ["Forecasting career success 10 years later", "Measuring acquired knowledge and instructional mastery", "Uncovering unconscious conflicts", "Typing personality styles"], 1, "Classroom unit tests evaluate acquired knowledge of recent instruction."],
+      [3, 87, "To select candidates most likely to succeed in an intensive software coding bootcamp, a company should administer an:", ["Achievement test of medieval history", "Aptitude test", "Projective inkblot test", "Sentence completion test"], 1, "Aptitude tests identify individuals with high potential to benefit from specialized training."],
+      [3, 88, "Which statement best captures the distinction between achievement and aptitude assessments?", ["Achievement tests measure the outcomes of past learning experiences, whereas aptitude tests estimate potential to benefit from future learning", "Achievement tests assess personality while aptitude tests assess mood", "Achievement tests are always individual while aptitude tests are always group-based", "Achievement tests are nonverbal while aptitude tests are always verbal"], 0, "Achievement reflects prior learning outcomes; aptitude estimates future learning capacity."],
+      [3, 89, "Instead of labeling a low-scoring student as incapable, a teacher provides guided cues and observes rapid improvement. This exemplifies:", ["Static assessment", "Dynamic assessment", "Personality profiling", "Norm-referenced ranking"], 1, "Assessing learning gain after targeted assistance is the essence of dynamic assessment."],
+      [3, 90, "Why does the examiner offer calibrated hints during dynamic assessment?", ["To inflate everyone's grade artificially", "To gauge the learner's modifiability and responsiveness to assistance", "To lengthen the testing session", "To eliminate all standardized tests permanently"], 1, "Graduated prompts reveal how much support a learner needs to master a task."],
+      [3, 91, "In Vygotsky's framework, a learner's 'actual developmental level' represents tasks the learner can:", ["Solve completely independently without help", "Complete only with step-by-step adult guidance", "Learn five years in the future", "Never accomplish"], 0, "Actual developmental level reflects already-matured functions performed independently."],
+      [3, 92, "In Vygotsky's theory, a learner's 'potential developmental level' refers to what the learner can accomplish:", ["With zero prior knowledge", "With the guidance, modeling, or collaboration of a more skilled partner", "Only in adulthood", "In complete isolation"], 1, "Potential developmental level is demonstrated through assisted problem solving."],
+      [3, 93, "A child who can already count independently and is now learning basic addition with teacher prompts is working within their:", ["Zone of Proximal Development (ZPD)", "Crystallized ceiling", "Static baseline", "Personality trait structure"], 0, "Emerging skills achievable with guidance lie inside the ZPD."],
+      [3, 94, "Which assessment model prioritizes understanding cognitive learning processes and modifiability over a single static score?", ["Static assessment", "Dynamic assessment", "Norm-referenced testing", "Summative grading"], 1, "Dynamic assessment examines how a student learns, thinks, and responds to mediation."],
+      [3, 95, "To determine both a student's current baseline skill and how much they can improve following brief instruction, a school psychologist should use:", ["Dynamic assessment", "Projective testing", "A personality questionnaire", "A static behavioral checklist"], 0, "Dynamic assessment captures both unassisted baseline and post-teaching learning potential."],
+      [3, 96, "Evaluating mastery of learned academic subject matter is most directly accomplished through:", ["Achievement testing", "Aptitude testing", "Projective techniques", "Personality inventories"], 0, "Achievement tests directly assess learned academic knowledge."],
+      [3, 97, "An instrument built to forecast how well trainees will perform in an upcoming aviation program is best classified as an:", ["Achievement test", "Aptitude test", "Diagnostic achievement screen", "Personality inventory"], 1, "Tests predicting future training outcomes are aptitude tests."],
+      [3, 98, "What is a core defining feature of dynamic assessment?", ["The examiner remains completely silent and neutral throughout", "The learner receives structured interaction, feedback, or instruction during the assessment", "It measures solely past memorized facts", "Every examinee receives the exact same score"], 1, "Active instructional mediation during testing distinguishes dynamic assessment from static testing."],
+      [3, 99, "When a student fails a puzzle initially but solves similar puzzles easily after the examiner models a strategy, the examiner gains insight into:", ["The student's learning potential and cognitive modifiability", "The student's Type A personality", "The student's family structure", "The student's social desirability bias"], 0, "Rapid transfer after strategy modeling demonstrates high learning potential."],
+      [3, 100, "Which statement best encapsulates the overarching goal of educational assessment?", ["To diagnose unconscious emotional conflicts exclusively", "To systematically evaluate students' knowledge, skills, abilities, and instructional needs", "To sort all students into rigid personality types", "To replace classroom teaching with standardized exams"], 1, "Educational assessment informs instruction and supports student growth by evaluating skills, abilities, and learning needs."]
+    ];
+
+    // Convert raw tuples into structured question objects
+    const ALL_QUESTIONS = RAW_QUESTIONS.map((item, idx) => ({
+      id: idx + 1,
+      section: item[0],
+      origNum: item[1],
+      question: item[2],
+      options: item[3],
+      answer: item[4],
+      explanation: item[5]
+    }));
+
+    const MODE_CONFIG = {
+      prelim:  { title: "Prelim Only", getQuestions: () => ALL_QUESTIONS.filter(q => q.section === 1) },
+      midterm: { title: "Midterm Only", getQuestions: () => ALL_QUESTIONS.filter(q => q.section === 2) },
+      finals:  { title: "Finals Only", getQuestions: () => ALL_QUESTIONS.filter(q => q.section === 3) },
+      comp150: {
+        title: "Comprehensive Exam (150 Items)",
+        getQuestions: () => {
+          const prelim50 = shuffleArray(ALL_QUESTIONS.filter(q => q.section === 1)).slice(0, 50);
+          const midterm50 = shuffleArray(ALL_QUESTIONS.filter(q => q.section === 2)).slice(0, 50);
+          const finals50 = shuffleArray(ALL_QUESTIONS.filter(q => q.section === 3)).slice(0, 50);
+          return shuffleArray([...prelim50, ...midterm50, ...finals50]);
+        }
+      }
+    };
+
+    // =========================================================================
+    // STATE & TIMER MANAGEMENT
+    // =========================================================================
+    let state = {
+      currentModeKey: 'prelim',
+      totalQuestions: 0,
+      unansweredPool: [],
+      currentQuestion: null,
+      answeredCount: 0,
+      correctCount: 0,
+      answeredCurrent: false,
+      elapsedSeconds: 0,
+      timerInterval: null
+    };
+
+    function init() {
+      // Never persist question order or choice order in localStorage/sessionStorage
+      try {
+        sessionStorage.clear();
+      } catch (e) {}
+
+      if (localStorage.getItem('psych_theme') === 'dark' ||
+         (!localStorage.getItem('psych_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('psych_theme', isDark ? 'dark' : 'light');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuestionInstance(q) {
+      const indexedOptions = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.answer
+      }));
+      const shuffledOptions = shuffleArray(indexedOptions);
+      return {
+        ...q,
+        shuffledOptions,
+        shuffledAnswerIndex: shuffledOptions.findIndex(o => o.isCorrect)
+      };
+    }
+
+    function formatTime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.elapsedSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+      const pill = document.getElementById('headerTimerPill');
+      pill.classList.remove('hidden');
+      pill.classList.add('flex');
+
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds++;
+        document.getElementById('timerDisplay').textContent = formatTime(state.elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & QUIZ LIFECYCLE
+    // =========================================================================
+    function showView(viewId) {
+      ['homeView', 'quizView', 'resultsView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopTimer();
+      state.unansweredPool = [];
+      state.currentQuestion = null;
+      const pill = document.getElementById('headerTimerPill');
+      pill.classList.add('hidden');
+      pill.classList.remove('flex');
+      showView('homeView');
+    }
+
+    function startQuiz(modeKey) {
+      state.currentModeKey = modeKey;
+      state.answeredCount = 0;
+      state.correctCount = 0;
+      state.answeredCurrent = false;
+
+      // Freshly sample and shuffle pool on session start
+      const sampledPool = shuffleArray(MODE_CONFIG[modeKey].getQuestions());
+      state.totalQuestions = sampledPool.length;
+      state.unansweredPool = shuffleArray(sampledPool);
+      state.currentQuestion = null;
+
+      document.getElementById('quizModeTitle').textContent = MODE_CONFIG[modeKey].title;
+      showView('quizView');
+      startTimer();
+      drawNextShuffledQuestion();
+    }
+
+    function restartCurrentMode() {
+      startQuiz(state.currentModeKey);
+    }
+
+    // =========================================================================
+    // ANTI-MEMORIZATION QUESTION DRAW & IMMEDIATE FEEDBACK
+    // =========================================================================
+    function drawNextShuffledQuestion() {
+      // Re-shuffle remaining unanswered questions every time a question is presented
+      state.unansweredPool = shuffleArray(state.unansweredPool);
+      const nextRaw = state.unansweredPool.pop();
+      if (!nextRaw) {
+        finishQuiz();
+        return;
+      }
+      // Freshly shuffle choice positions (A, B, C, D) for this presentation
+      state.currentQuestion = buildShuffledQuestionInstance(nextRaw);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.currentQuestion;
+      const total = state.totalQuestions;
+      const currentNumber = Math.min(state.answeredCount + 1, total);
+      state.answeredCurrent = false;
+
+      const secNames = { 1: "Prelim", 2: "Midterm", 3: "Finals" };
+      document.getElementById('sourceBadge').textContent = `${secNames[q.section]} • Item #${q.origNum}`;
+      document.getElementById('questionCounter').textContent = `Question ${currentNumber} of ${total}`;
+      document.getElementById('liveScoreDisplay').textContent = `Correct: ${state.correctCount}`;
+      document.getElementById('progressBar').style.width = `${(currentNumber / total) * 100}%`;
+      document.getElementById('questionText').textContent = q.question;
+
+      // Reset explanation & Next button
+      const expBox = document.getElementById('explanationBox');
+      expBox.classList.add('hidden');
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.disabled = true;
+      document.getElementById('nextBtnLabel').textContent =
+        currentNumber === total ? "See Final Tally" : "Next Question";
+
+      // Render freshly shuffled options
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.shuffledOptions.forEach((optObj, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.idx = idx;
+        btn.onclick = () => handleAnswer(idx);
+        btn.className = "option-card w-full text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 flex items-start gap-3.5 focus:outline-none";
+        btn.innerHTML = `
+          <span class="opt-badge w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">${letters[idx]}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug flex-1">${optObj.text}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (state.answeredCurrent || !state.currentQuestion) return;
+      state.answeredCurrent = true;
+      state.answeredCount++;
+
+      // Enforce anti-memorization immediately upon answering: re-shuffle remaining unanswered queue
+      state.unansweredPool = shuffleArray(state.unansweredPool);
+
+      const q = state.currentQuestion;
+      const correctIdx = q.shuffledAnswerIndex;
+      const isRight = selectedIdx === correctIdx;
+
+      if (isRight) {
+        state.correctCount++;
+        document.getElementById('liveScoreDisplay').textContent = `Correct: ${state.correctCount}`;
+      }
+
+      // Highlight right answer & user's choice immediately
+      const buttons = document.querySelectorAll('#optionsContainer button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const badge = btn.querySelector('.opt-badge');
+        if (idx === correctIdx) {
+          btn.className = "option-card w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/85 dark:bg-emerald-950/45 text-emerald-950 dark:text-emerald-100 flex items-start gap-3.5";
+          badge.className = "opt-badge w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 bg-emerald-600 text-white";
+        } else if (idx === selectedIdx && !isRight) {
+          btn.className = "option-card w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50/85 dark:bg-rose-950/45 text-rose-950 dark:text-rose-100 flex items-start gap-3.5";
+          badge.className = "opt-badge w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 bg-rose-600 text-white";
+        } else {
+          btn.className = "option-card w-full text-left p-4 rounded-2xl border-2 border-slate-200/60 dark:border-slate-800 opacity-55 flex items-start gap-3.5";
+        }
+      });
+
+      // Show right answer & short explanation
+      const expBox = document.getElementById('explanationBox');
+      const feedbackHeader = document.getElementById('feedbackHeader');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (isRight) {
+        expBox.className = "rounded-2xl p-4 sm:p-5 bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 space-y-1.5";
+        feedbackHeader.className = "text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300";
+        feedbackHeader.textContent = `Correct! (${letters[correctIdx]})`;
+      } else {
+        expBox.className = "rounded-2xl p-4 sm:p-5 bg-rose-50/80 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/70 space-y-1.5";
+        feedbackHeader.className = "text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300";
+        feedbackHeader.textContent = `Incorrect — Right Answer: ${letters[correctIdx]}. ${q.shuffledOptions[correctIdx].text}`;
+      }
+
+      document.getElementById('explanationText').textContent = q.explanation;
+      expBox.classList.remove('hidden');
+      document.getElementById('nextBtn').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (!state.answeredCurrent) return;
+      if (state.unansweredPool.length > 0) {
+        drawNextShuffledQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // END TALLY
+    // =========================================================================
+    function finishQuiz() {
+      stopTimer();
+      const total = state.totalQuestions;
+      const correct = state.correctCount;
+      const incorrect = total - correct;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('finalPercent').textContent = `${pct}%`;
+      document.getElementById('finalCorrect').textContent = `${correct} / ${total}`;
+      document.getElementById('finalIncorrect').textContent = incorrect;
+      document.getElementById('finalTime').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('resultSubtitle').textContent = MODE_CONFIG[state.currentModeKey].title;
+
+      showView('resultsView');
+    }
+
+    // Keyboard shortcuts (A-D / 1-4 to pick, Enter/Right Arrow for Next)
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('quizView').classList.contains('hidden')) return;
+      const key = e.key.toLowerCase();
+      if (!state.answeredCurrent) {
+        if (key === '1' || key === 'a') handleAnswer(0);
+        else if (key === '2' || key === 'b') handleAnswer(1);
+        else if (key === '3' || key === 'c') handleAnswer(2);
+        else if (key === '4' || key === 'd') handleAnswer(3);
+      } else if (key === 'enter' || key === 'ArrowRight') {
+        nextQuestion();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
