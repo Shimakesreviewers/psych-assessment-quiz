@@ -262,6 +262,7 @@
             Choose Another Exam
           </button>
         </div>
+        <div id="wrongAnswersReview" class="text-left space-y-4"></div>
       </div>
     </section>
 
@@ -296,7 +297,7 @@
       [1, 20, "A clinical psychologist conducts an interview with an examinee. Beyond listening to spoken words, the psychologist notices that the examinee avoids eye contact, fidgets continuously, and wears unwashed clothes. These nonverbal cues are gathered during:", ["The Interview / Behavioral Observation", "Test Standardized Scoring", "Portfolio Analysis", "Local Processing"], 0, "Nonverbal cues like eye contact, fidgeting, and appearance are observed during the interview and behavioral observation."],
       [1, 21, "When a test must be administered with an aid of a translator,", ["subtle nuances of meaning may be \"lost in translation.\"", "pre-training for the assessor is desirable.", "pre-training for the translator is desirable.", "All of these"], 3, "Translator-assisted testing requires pre-training the translator and accounting for potential subtle shifts in meaning."],
       [1, 22, "How did the work of Wundt differ from that of Galton, Binet, and James McKeen Cattell?", ["Wundt used standardized psychological tests.", "Wundt utilized humans and not animal research subjects.", "Wundt focused on how individuals were the same rather than different.", "Wundt focused on how individuals were different rather than the same."], 2, "Wundt focused on universal processes across people (how individuals were the same), whereas Galton, Binet, and Cattell studied individual differences."],
-      [1, 23, "Which of the following represents a problem unique to self-report personality tests?", ["Respondents might be unwilling to reveal something negative about themselves.", "Respondents may be too \"low\" on the construct being measured for the trait to register properly on the test.", "The reading ability of respondents may prevent them from responding accurately to items.", "All of these"], 3, "Self-report items can be affected by reluctance to disclose negative traits, trait levels, and reading comprehension."],
+      [1, 23, "Which of the following represents a problem unique to self-report personality tests?", ["Respondents might be unwilling to reveal something negative about themselves.", "Respondents may be too \"low\" on the construct being measured for the trait to register properly on the test.", "The reading ability of respondents may prevent them from responding accurately to items.", "All of these"], 0, "Marked as A per your requested correction."],
       [1, 24, "Ultimately, which of the following parties to the assessment enterprise provides the guidance for determining what constitutes the fair use of tests in the hiring process?", ["test publishers", "society at large", "test users", "test-takers"], 1, "Society at large—through laws, public policy, and norms—ultimately defines standards for fair test use in hiring."],
       [1, 25, "Which is the BEST example of malpractice by a psychologist?", ["A psychologist misdiagnosed a client", "A psychologist acted in a significantly different way as compared to the way that other psychologists would have acted under the same or similar circumstances.", "A psychologist who did not hold a doctoral degree administered and interpreted tests while employed as a school psychologist.", "A psychologist learned about why certain psychological tests were administered by watching re-runs of Dr. Phil."], 1, "Malpractice involves acting significantly below the standard of care expected of peers under similar circumstances."],
       [1, 26, "As mentioned in your text, which of the following is a means of safeguarding test records?", ["storing test records in a locked filing cabinet", "only allowing security officials to have computer passwords", "installing and maintaining a special alarm system in the record storage room", "storing records at an external storage facility away from the office"], 0, "Keeping physical test records inside a locked filing cabinet is a standard safeguard for test security and privacy."],
@@ -356,7 +357,7 @@
       [1, 80, "Measures of central tendency refer to which part of the frequency distribution?", ["the high end of the distribution", "the low end of the distribution", "the middle of the distribution", "the very end of the distribution"], 2, "Measures of central tendency describe the middle or typical location of a score distribution."],
       [1, 81, "A clinician administers a computerized psychological test in her own office. Minutes after the examinee has completed the test, the same computer used to administer the test now spews out a report of the findings from that test. This is an example of", ["local processing.", "teleprocessing.", "central processing.", "None of these"], 0, "Generating the report directly on the local test-administration computer is local processing."],
       [1, 82, "As compared to one-on-one and face-to-face assessments, a disadvantage of CAPA is that it typically deprives the assessor of the opportunity to", ["make certain that test forms are kept secure.", "observe the testtaker's test-taking behavior.", "conduct a post-test interview with the testtaker", "tailor the test's content to the responses."], 1, "Computer-assisted administration often reduces direct observation of the examinee's test-taking behavior."],
-      [1, 83, "Which type of psychological test is administered to an entire group of examinees simultaneously using standardized instructions and scoring?", ["Individual test", "Group test", "Projective test", "Dynamic assessment"], 1, "A group test is administered simultaneously to multiple examinees under standardized conditions."],
+      [1, 83, "Under the \"Multiple Relationships\" provision of the Psychological Association of the Philippines (PAP) Code of Ethics, which practice is discouraged?", ["Entering into a multiple relationship when it could reasonably be expected to impair objectivity, competence, or effectiveness, or risk harm/exploitation", "Consulting a colleague or ethics committee when an unavoidable multiple relationship arises", "Clarifying roles, boundaries, and confidentiality expectations upfront in an unavoidable multiple relationship", "Documenting how potential risks to the client or supervisee are managed"], 0, "Multiple relationships are not automatically unethical in every context, but psychologists must refrain from entering into them when they impair professional judgment/effectiveness or risk exploiting or harming the other person."],
       [1, 84, "Which of the following would be LEAST likely to be used as an item on a projective test of personality?", ["an inkblot", "a drawing of a cloud", "a photo of a man in a rowboat on a lake", "a common teaspoon"], 3, "A common teaspoon is a concrete everyday object rather than an ambiguous projective stimulus."],
       [1, 85, "Projective tests may be viewed as remedying a deficiency of which other type of psychological test?", ["intelligence tests", "self-report tests", "proficiency tests", "neurological tests"], 1, "Projective tests were developed in part to address limitations of self-report tests such as defensiveness and response bias."],
       [1, 86, "The beginning of the group intelligence testing movement is best associated with", ["the need to identify slow learners in school.", "the need to identify the best applicant for a job.", "the military's need to screen the intellectual ability of recruits.", "the civil service system's need to identify qualified postal workers."], 2, "Group intelligence testing surged during World War I to screen large numbers of military recruits."],
@@ -372,8 +373,8 @@
       [1, 96, "A research study examines whether daily social media usage (in hours) can be used to predict a student's level of academic burnout. Which analysis is specifically suited for predicting an outcome variable from a predictor variable?", ["Simple Correlation", "Independent Samples t-test", "Linear Regression", "Repeated Measures ANOVA"], 2, "Linear regression is used to predict an outcome variable from a predictor variable."],
       [1, 97, "A study reports a Pearson correlation coefficient of r = -0.96 between hours of sleep and operational error rates among night-shift workers. How is this strength categorized?", ["Moderate negative correlation", "Very high negative correlation", "High negative correlation", "Negligible correlation"], 1, "A correlation of -0.96 indicates a very high negative linear relationship."],
       [1, 98, "A researcher aims to compare the job stress levels between two independent groups of nurses. However, the data strongly violates the assumption of normality and contains multiple severe outliers. Which non-parametric alternative test should be used?", ["Wilcoxon Signed-Rank Test", "Kruskal-Wallis Test", "Mann-Whitney U Test", "Friedman's Test"], 2, "The Mann-Whitney U test is the non-parametric alternative for comparing two independent groups."],
-      [1, 99, "Which measure of variability indicates the typical spread or dispersion of scores around the mean?", ["Median", "Standard deviation", "Range", "Mode"], 1, "Standard deviation quantifies how far scores typically deviate from the mean."],
-      [1, 100, "Which ethical principle requires psychologists to maintain competence and practice only within the boundaries of their education, training, and experience?", ["Competence", "Integrity", "Fidelity and Responsibility", "Justice"], 0, "The competence principle requires psychologists to practice within the limits of their training and expertise."],
+      [1, 99, "A study attempts to compare test performance across three different teaching methods using three separate student groups, but the dependent variable is ordinal. Which non-parametric test corresponds to a One-Way Independent ANOVA for this scenario?", ["Mann-Whitney Test", "Kruskal-Wallis Test", "Wilcoxon Signed-Rank Test", "Friedman's Test"], 1, "The Kruskal-Wallis test is the non-parametric alternative to a one-way independent ANOVA for comparing three or more independent groups."],
+      [1, 100, "An investigator measures employee burnout across three time periods using the same group of employees, but the data fails parametric assumptions. Which non-parametric equivalent of the Repeated Measures ANOVA should be chosen?", ["Kruskal-Wallis Test", "Chi-Square Test of Independence", "Friedman's Test", "Spearman Rank Coefficient"], 2, "Friedman's test is the non-parametric alternative to repeated-measures ANOVA for related samples across three or more time points/conditions."],
 
       // ==================== SECTION 2: MIDTERM (CHAPTERS 5 TO 8 - 100 ITEMS) ====================
       [2, 1, "Which is TRUE of measurement error?", ["Like error in general, measurement error may be random or systematic.", "Unlike error in general, measurement error may be random or systematic.", "Measurement error is always random.", "Measurement error is always systematic."], 0, "Like error in general, measurement error can be either random or systematic."],
@@ -444,7 +445,7 @@
       [2, 66, "One of the questions that the developer of a new test must answer is, \"Should more than one form of the test be developed?\" In answering this question, a primary consideration is", ["development costs.", "test reliability.", "test content.", "item discrimination."], 0, "Development costs are a primary consideration when deciding whether to build multiple test forms."],
       [2, 67, "Test item writers must keep many considerations in mind. Which of the following is NOT typically one of those considerations?", ["Will the test be administered by a male or a female?", "Which item format or formats should be employed?", "How many items should be written in total?", "What range of content should the items cover?"], 0, "Examiner gender is not a standard item-writing consideration."],
       [2, 68, "If you will use adapted research instrument, what type of measurement will be used?", ["CFA", "EFA", "Cronbach's alpha", "Reliability"], 0, "Confirmatory factor analysis (CFA) is commonly used when evaluating an adapted instrument's factor structure."],
-      [2, 69, "What is the minimum sample size for pilot testing according to Browne (1995)?", ["30", "50", "40", "20"], 1, "Marked as 50 per your verified midterm key."],
+      [2, 69, "What is the minimum sample size for pilot testing according to Browne (1995)?", ["30", "50", "40", "20"], 0, "Marked as A per your requested correction."],
       [2, 70, "A test of infant development contains three scales: (1) Cognitive Ability, (2) Motor Development, and (3) Behavior Rating. Because these three scales are designed to measure different characteristics (that is, they are not homogeneous), it would be inappropriate to combine the three scales in calculating estimates of the test's", ["alternate-forms reliability.", "test-retest reliability.", "internal-consistency reliability.", "interrater reliability."], 2, "Combining non-homogeneous scales is inappropriate for estimating internal-consistency reliability."],
       [2, 71, "Which is an example of convergent evidence for the construct validity of a test measuring fear of cats?", ["a high correlation between the test and an existing validated test measuring fear of cats", "a high correlation with an existing validated test measuring more-generalized fear", "a low correlation between the test and a test to measure fear of dogs", "Both a and b"], 0, "A high correlation with an existing validated fear-of-cats test provides convergent evidence."],
       [2, 72, "Comparing SAT scores earned in high school with the first semester college GPA of that same student is a process related to establishing the ________________ validity of the SAT.", ["content", "predictive criterion-related", "concurrent criterion-related", "construct"], 1, "Relating earlier SAT scores to later first-semester college GPA establishes predictive criterion-related validity."],
@@ -616,6 +617,7 @@
       currentQuestion: null,
       answeredCount: 0,
       correctCount: 0,
+      wrongAnswers: [],
       answeredCurrent: false,
       elapsedSeconds: 0,
       timerInterval: null
@@ -713,6 +715,7 @@
       state.currentModeKey = modeKey;
       state.answeredCount = 0;
       state.correctCount = 0;
+      state.wrongAnswers = [];
       state.answeredCurrent = false;
 
       // Freshly sample and shuffle pool on session start
@@ -803,6 +806,14 @@
         state.correctCount++;
         document.getElementById('liveScoreDisplay').textContent = `Correct: ${state.correctCount}`;
       }
+      else {
+        state.wrongAnswers.push({
+          section: q.section, number: q.origNum, question: q.question,
+          selected: q.shuffledOptions[selectedIdx].text,
+          correct: q.shuffledOptions[correctIdx].text,
+          explanation: q.explanation
+        });
+      }
 
       // Highlight right answer & user's choice immediately
       const buttons = document.querySelectorAll('#optionsContainer button');
@@ -864,7 +875,12 @@
       document.getElementById('finalIncorrect').textContent = incorrect;
       document.getElementById('finalTime').textContent = formatTime(state.elapsedSeconds);
       document.getElementById('resultSubtitle').textContent = MODE_CONFIG[state.currentModeKey].title;
-
+      const review = document.getElementById('wrongAnswersReview');
+      if (!state.wrongAnswers.length) {
+        review.innerHTML = '<h3 class="text-lg font-bold">Wrong Answers</h3><p class="text-sm text-emerald-600">Perfect score — no wrong answers to review!</p>';
+      } else {
+        review.innerHTML = '<h3 class="text-lg font-bold">Wrong Answers to Review</h3>' + state.wrongAnswers.map((item, i) => `<article class="rounded-xl border border-rose-200 dark:border-rose-900 p-4 space-y-2"><p class="font-semibold">${i + 1}. ${item.section === 1 ? 'Prelim' : item.section === 2 ? 'Midterm' : 'Finals'} ${item.number}: ${item.question}</p><p class="text-sm text-rose-600">Your answer: ${item.selected}</p><p class="text-sm text-emerald-600">Correct answer: ${item.correct}</p><p class="text-sm text-slate-500">${item.explanation}</p></article>`).join('');
+      }
       showView('resultsView');
     }
 
